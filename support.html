@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support Center | SpinKing Group</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      background:radial-gradient(circle at top left,#2b2104,#050505 45%,#000);
+      color:#fff;
+      font-family:Arial,sans-serif;
+      padding:26px 22px;
+    }
+
+    .gold-box{
+      border:1px solid #9d7600;
+      border-radius:22px;
+      background:rgba(0,0,0,0.9);
+      padding:34px 43px;
+      margin-bottom:30px;
+      box-shadow:0 0 30px rgba(255,190,30,0.08);
+    }
+
+    .logo{
+      width:230px;
+      margin-bottom:32px;
+      filter:drop-shadow(0 0 10px rgba(255,215,90,0.4));
+    }
+
+    .eyebrow{
+      color:#ffcc25;
+      letter-spacing:4px;
+      font-weight:800;
+      text-transform:uppercase;
+      font-size:21px;
+      margin-bottom:35px;
+    }
+
+    h1{
+      font-family:Georgia,serif;
+      font-size:66px;
+      color:#ffd34d;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      text-shadow:0 0 20px rgba(255,204,55,0.65);
+      margin-bottom:25px;
+    }
+
+    .subtitle{
+      font-family:Georgia,serif;
+      font-size:31px;
+      font-weight:900;
+      letter-spacing:7px;
+      text-transform:uppercase;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .intro{
+      max-width:980px;
+      font-size:21px;
+      line-height:1.7;
+      margin-bottom:34px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      padding:20px 28px;
+      border-radius:8px;
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .btn-outline{
+      border:1px solid #b88a00;
+      color:#ffcc25;
+      background:#050505;
+    }
+
+    .btn-gold{
+      background:linear-gradient(180deg,#ffe486,#b98212);
+      color:#000;
+      box-shadow:0 0 24px rgba(255,205,70,0.35);
+    }
+
+    h2{
+      font-family:Georgia,serif;
+      font-size:34px;
+      color:#ffd34d;
+      letter-spacing:1.5px;
+      margin-bottom:18px;
+      border-bottom:1px solid rgba(255,204,37,0.45);
+      padding-bottom:18px;
+    }
+
+    h3{
+      color:#ffcc25;
+      font-size:23px;
+      margin-bottom:14px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    p,li{
+      font-size:19px;
+      line-height:1.8;
+      color:#f5f5f5;
+    }
+
+    ul{padding-left:24px;}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:22px;
+      margin-top:22px;
+    }
+
+    .card{
+      border:1px solid rgba(255,204,37,0.35);
+      border-radius:16px;
+      padding:24px;
+      background:rgba(255,255,255,0.03);
+      transition:0.3s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(255,204,37,0.12);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:22px;
+    }
+
+    th,td{
+      border:1px solid rgba(255,204,37,0.25);
+      padding:16px;
+      font-size:18px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:rgba(255,204,37,0.15);
+      color:#ffcc25;
+      text-transform:uppercase;
+    }
+
+    .notice{
+      background:rgba(255,204,37,0.05);
+      border-left:5px solid #ffcc25;
+      padding:24px;
+      border-radius:12px;
+      margin-top:22px;
+    }
+
+    .footer{
+      text-align:center;
+      color:#d8c37c;
+      font-size:15px;
+      padding:24px;
+    }
+
+    @media(max-width:768px){
+      body{padding:14px;}
+      .gold-box{padding:26px 22px;}
+      h1{font-size:42px;}
+      .subtitle{font-size:21px;letter-spacing:4px;}
+      .intro,p,li{font-size:17px;}
+      .btn{width:100%;text-align:center;}
+    }
+  
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+  <section class="gold-box">
+    <img src="assets/spinking1-logo.png" alt="SpinKing Group Logo" class="logo">
+
+    <div class="eyebrow">🎧 SPINKING GROUP EMPLOYEE SUPPORT CENTER</div>
+
+    <h1>Support Center</h1>
+
+    <div class="subtitle">
+      HR SUPPORT • IT SUPPORT • OPERATIONS HELP • STAFF ASSISTANCE
+    </div>
+
+    <p class="intro">
+      The Support Center is the official internal assistance page for SpinKing Group
+      employees. This center provides guidance for HR concerns, technical issues,
+      account access problems, operational questions, reporting support, workplace
+      concerns, and urgent escalation matters.
+    </p>
+
+    <div class="buttons">
+      <a class='btn btn-outline' href='/'>🏠 Back To Dashboard</a>
+      <a class='btn btn-gold' href='/handbook'>📖 View Handbook</a>
+    </div>
+  </section>
+<div id="supportContainer" class="cms-live-grid"></div>
+
+  <section class="gold-box">
+    <h2>Support Center Purpose</h2>
+    <p>
+      The purpose of the Support Center is to help employees resolve issues quickly,
+      report concerns properly, receive correct guidance, and make sure every staff
+      member has a clear path for assistance when problems affect work performance,
+      attendance, system access, communication, or operations.
+    </p>
+  </section>
+
+  <section class="gold-box">
+    <h2>Support Categories</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>HR Support</h3>
+        <ul>
+          <li>Attendance concerns</li>
+          <li>Leave requests</li>
+          <li>Payroll questions</li>
+          <li>Employee records</li>
+          <li>Policy clarification</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>IT Support</h3>
+        <ul>
+          <li>Login problems</li>
+          <li>Password reset</li>
+          <li>Device issues</li>
+          <li>System access errors</li>
+          <li>Internet or software concerns</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Operations Support</h3>
+        <ul>
+          <li>Workflow questions</li>
+          <li>Task clarification</li>
+          <li>Shift handover issues</li>
+          <li>Department coordination</li>
+          <li>Supervisor escalation</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Compliance Support</h3>
+        <ul>
+          <li>Confidentiality concerns</li>
+          <li>Suspicious activity reports</li>
+          <li>Policy violation reports</li>
+          <li>Data privacy concerns</li>
+          <li>Responsible gaming reminders</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Support Request Process</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Step 1: Identify The Issue</h3>
+        <p>
+          Clearly identify whether the concern is related to HR, IT, operations,
+          compliance, training, payroll, account access, or supervisor assistance.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 2: Prepare Details</h3>
+        <p>
+          Prepare your name, department, shift, issue description, screenshot if needed,
+          date and time of issue, and any action already taken.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 3: Contact Correct Channel</h3>
+        <p>
+          Send the concern to the correct department or supervisor. Avoid sending
+          the same issue to many channels unless it is urgent.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 4: Wait For Update</h3>
+        <p>
+          Allow the responsible team to review and respond. For urgent issues,
+          notify your direct supervisor immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Support Priority Levels</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Priority</th>
+          <th>Issue Type</th>
+          <th>Examples</th>
+          <th>Expected Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Critical</td>
+          <td>Urgent system, security, or compliance issue</td>
+          <td>Data leak, unauthorized access, suspicious activity, major system outage</td>
+          <td>Report immediately to supervisor and compliance/IT support</td>
+        </tr>
+        <tr>
+          <td>High</td>
+          <td>Work-blocking issue</td>
+          <td>Cannot login, account locked, unable to complete active shift tasks</td>
+          <td>Notify supervisor and submit support request immediately</td>
+        </tr>
+        <tr>
+          <td>Medium</td>
+          <td>Operational or HR concern</td>
+          <td>Schedule concern, leave question, task clarification, payroll inquiry</td>
+          <td>Submit to correct department for review</td>
+        </tr>
+        <tr>
+          <td>Low</td>
+          <td>General inquiry</td>
+          <td>Policy question, training clarification, portal guidance</td>
+          <td>Review handbook or contact supervisor when available</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="gold-box">
+    <h2>Employee Support Guidelines</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Be Clear</h3>
+        <p>
+          Explain your issue directly. Include all important details so the support
+          team can understand and solve the problem faster.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Be Professional</h3>
+        <p>
+          Use respectful language when asking for help. Avoid emotional messages,
+          arguments, or blaming other employees.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Follow Chain Of Command</h3>
+        <p>
+          Report most issues first to your direct supervisor unless the matter is
+          confidential, urgent, or compliance-related.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Keep Records</h3>
+        <p>
+          Keep screenshots, timestamps, reference numbers, and messages related
+          to your support request for proper documentation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Common Support Topics</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Login Or Access Issue</h3>
+        <p>
+          Report your username, system name, error message, screenshot, and time
+          the issue happened. Do not share your password.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Attendance Issue</h3>
+        <p>
+          Notify your supervisor immediately if you are late, absent, disconnected,
+          or unable to check in properly.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Payroll Concern</h3>
+        <p>
+          Prepare your pay period, expected amount, payment issue, attendance record,
+          and any supporting details for HR review.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Workplace Concern</h3>
+        <p>
+          Report harassment, conflict, misconduct, unfair treatment, or safety concerns
+          to HR or management through the proper channel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Support Request Template</h2>
+
+    <div class="notice">
+      <p><strong>Employee Name:</strong> __________________________</p>
+      <p><strong>Department:</strong> __________________________</p>
+      <p><strong>Shift / Date / Time:</strong> __________________________</p>
+      <p><strong>Issue Category:</strong> HR / IT / Operations / Compliance / Payroll / Training</p>
+      <p><strong>Issue Description:</strong> __________________________</p>
+      <p><strong>Screenshot or Proof:</strong> Attached / Not Available</p>
+      <p><strong>Action Already Taken:</strong> __________________________</p>
+      <p><strong>Requested Assistance:</strong> __________________________</p>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Important Reminder</h2>
+    <p>
+      Employees must never share passwords, confidential records, customer details,
+      internal screenshots, or system access information with unauthorized people.
+      Any urgent security, fraud, data privacy, or system access concern must be
+      reported immediately.
+    </p>
+  </section>
+
+  <section class="gold-box cms-live-section">
+    <h2>Admin Managed Support Updates</h2>
+    <p>Support cards, files, links, and contact resources managed from the admin panel.</p>
+    <div id="supportContainer" class="cms-live-grid" data-cms-section="support">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+  <div class="footer">
+    © 2026 SpinKing Group · Support Center · Employee Assistance & Internal Help Desk
+  </div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("support", "supportContainer");
+</script>
+</body>
+</html>

@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpinKing Group Forms & Templates Center</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#f5c542;
+  --gold2:#9b6b12;
+  --line:#8a620b;
+  --text:#f5f5f5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(circle at top,#1a1305 0%,#050607 45%,#000 100%);
+  color:var(--text);
+  line-height:1.7;
+}
+
+.wrapper{
+  max-width:1250px;
+  margin:auto;
+  padding:30px 18px 70px;
+}
+
+.hero{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:45px 35px;
+  background:
+    linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.95)),
+    url("assets/spinking2-logo.png") right center/contain no-repeat;
+  box-shadow:0 0 35px rgba(245,197,66,.18);
+}
+
+.logo{
+  width:150px;
+  filter:drop-shadow(0 0 18px rgba(245,197,66,.6));
+  margin-bottom:15px;
+}
+
+.badge{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:50px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-shadow:0 0 18px rgba(245,197,66,.45);
+}
+
+.hero h2{
+  font-family:Georgia,serif;
+  letter-spacing:5px;
+  font-size:26px;
+}
+
+.hero p{
+  max-width:760px;
+  margin-top:18px;
+  color:#e8e8e8;
+}
+
+.actions{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn{
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.goldBtn{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#050505;
+  box-shadow:0 0 18px rgba(245,197,66,.35);
+}
+
+.darkBtn{
+  background:#080808;
+  color:var(--gold);
+  border:1px solid var(--line);
+}
+
+.section{
+  margin-top:24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(0,0,0,.58);
+  padding:28px;
+}
+
+.section h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(245,197,66,.35);
+}
+
+.section h3{
+  color:var(--gold);
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.section p{
+  color:#e5e5e5;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:22px;
+  background:linear-gradient(180deg,#111,#060606);
+  min-height:210px;
+}
+
+.card i{
+  font-size:34px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.card small{
+  display:block;
+  color:#bbb;
+  margin-top:8px;
+}
+
+.templateBtn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:15px;
+  color:#050505;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:13px;
+  text-decoration:none;
+}
+
+ul{
+  margin-left:22px;
+  margin-top:8px;
+}
+
+li{
+  margin-bottom:7px;
+  color:#e4e4e4;
+}
+
+.tableBox{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:760px;
+}
+
+th,td{
+  border:1px solid rgba(245,197,66,.25);
+  padding:14px;
+  text-align:left;
+  color:#e8e8e8;
+}
+
+th{
+  background:#151006;
+  color:var(--gold);
+}
+
+.notice{
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin-top:15px;
+  background:rgba(245,197,66,.05);
+}
+
+.formBox{
+  margin-top:15px;
+  border:1px solid rgba(245,197,66,.3);
+  border-radius:12px;
+  padding:22px;
+  background:#070707;
+}
+
+.formRow{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:14px;
+}
+
+.inputGroup label{
+  display:block;
+  color:var(--gold);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.inputGroup input,
+.inputGroup select,
+.inputGroup textarea{
+  width:100%;
+  background:#000;
+  border:1px solid #4d390f;
+  color:white;
+  padding:12px;
+  border-radius:6px;
+  outline:none;
+}
+
+.inputGroup textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.footer{
+  margin-top:35px;
+  text-align:center;
+  color:#aaa;
+}
+
+.footer strong{color:var(--gold)}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:36px}
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .formRow{grid-template-columns:1fr}
+  .hero{
+    padding:28px 20px;
+    background-position:center;
+    background-size:420px;
+  }
+  .hero h1{font-size:32px}
+  .hero h2{font-size:19px;letter-spacing:3px}
+}
+
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header class="hero">
+  <img class="logo" src="assets/spinking1-logo.png" alt="SpinKing Group Logo">
+
+  <div class="badge">
+    <i class="fa-solid fa-file-signature"></i> SPINKING GROUP FORMS & TEMPLATES CENTER
+  </div>
+
+  <h1>FORMS & TEMPLATES</h1>
+  <h2>HR DOCUMENTS • REQUEST FORMS • REPORTS • COMPLIANCE TEMPLATES</h2>
+
+  <p>
+    The Forms & Templates Center provides employees with standardized company documents,
+    HR request forms, operational templates, compliance reports, incident forms, payroll
+    support forms, and employee acknowledgement templates.
+  </p>
+
+  <div class="actions">
+    <a class='btn darkBtn' href='/'><i class="fa-solid fa-house"></i> BACK TO DASHBOARD</a>
+    <a class='btn goldBtn' href='/handbook'><i class="fa-solid fa-book-open"></i> VIEW HANDBOOK</a>
+  </div>
+</header>
+<div id="formsandtemplatesContainer" class="cms-live-grid"></div>
+<section class="section">
+  <h2>Forms & Templates Center Purpose</h2>
+  <p>
+    This center ensures that all employees use consistent, approved, and professional company formats
+    when submitting requests, reports, incidents, acknowledgements, or compliance-related information.
+  </p>
+  <p>
+    Employees should use the correct form for each request and submit it to the appropriate department
+    or supervisor for review and approval.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Available Form Categories</h2>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-calendar-days"></i>
+      <h3>Leave Request Form</h3>
+      <p>Used for sick leave, vacation leave, emergency leave, and unpaid leave requests.</p>
+      <small>Submit to: HR / Supervisor</small>
+      <a href="#leaveForm" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Incident Report Form</h3>
+      <p>Used to report workplace incidents, misconduct, security concerns, or operational issues.</p>
+      <small>Submit to: Supervisor / HR / Compliance</small>
+      <a href="#incidentForm" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-wallet"></i>
+      <h3>Payroll Concern Form</h3>
+      <p>Used for salary concerns, bonus review, payment details update, and payroll verification.</p>
+      <small>Submit to: HR / Payroll</small>
+      <a href="#payrollForm" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-user-check"></i>
+      <h3>Employee Acknowledgement</h3>
+      <p>Used to confirm receipt and understanding of company policies, SOPs, or handbook updates.</p>
+      <small>Submit to: HR Department</small>
+      <a href="#ackForm" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Daily Operations Report</h3>
+      <p>Used for shift updates, task completion, unresolved issues, and handover reporting.</p>
+      <small>Submit to: Supervisor / Team Leader</small>
+      <a href="#dailyReport" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Compliance Escalation Form</h3>
+      <p>Used for suspicious activity, responsible gaming concerns, fraud alerts, or policy breaches.</p>
+      <small>Submit to: Compliance / Management</small>
+      <a href="#complianceForm" class="templateBtn">VIEW TEMPLATE</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Document Submission Guidelines</h2>
+
+  <ul>
+    <li>Use the correct form based on the type of request or report.</li>
+    <li>Provide complete, accurate, and truthful information.</li>
+    <li>Do not submit false, misleading, or incomplete documents.</li>
+    <li>Attach supporting evidence when required and approved.</li>
+    <li>Submit documents only through authorized company channels.</li>
+    <li>Protect confidential information when filling out company forms.</li>
+    <li>Follow supervisor, HR, or compliance instructions for urgent matters.</li>
+  </ul>
+
+  <div class="notice">
+    All submitted forms may be reviewed, verified, stored, and used for company records,
+    HR decisions, operational investigations, compliance reviews, or management approval.
+  </div>
+</section>
+
+<section class="section" id="leaveForm">
+  <h2>Leave Request Form Template</h2>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Employee Name</label>
+        <input placeholder="Enter employee full name">
+      </div>
+      <div class="inputGroup">
+        <label>Department</label>
+        <input placeholder="Enter department">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Leave Type</label>
+        <select>
+          <option>Sick Leave</option>
+          <option>Vacation Leave</option>
+          <option>Emergency Leave</option>
+          <option>Unpaid Leave</option>
+        </select>
+      </div>
+      <div class="inputGroup">
+        <label>Date Submitted</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Leave Start Date</label>
+        <input type="date">
+      </div>
+      <div class="inputGroup">
+        <label>Leave End Date</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="inputGroup">
+      <label>Reason for Leave</label>
+      <textarea placeholder="Explain reason for leave request"></textarea>
+    </div>
+
+    <div class="notice">
+      Leave requests are subject to supervisor, HR, and management approval.
+      Unapproved absences may result in disciplinary action.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="incidentForm">
+  <h2>Incident Report Form Template</h2>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Reported By</label>
+        <input placeholder="Employee name">
+      </div>
+      <div class="inputGroup">
+        <label>Incident Date</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Incident Type</label>
+        <select>
+          <option>Workplace Incident</option>
+          <option>Security Concern</option>
+          <option>Customer Dispute</option>
+          <option>Policy Violation</option>
+          <option>Technical Issue</option>
+          <option>Misconduct</option>
+        </select>
+      </div>
+      <div class="inputGroup">
+        <label>Urgency Level</label>
+        <select>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+          <option>Urgent</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="inputGroup">
+      <label>Incident Details</label>
+      <textarea placeholder="Describe what happened, who was involved, and what action was taken"></textarea>
+    </div>
+
+    <div class="inputGroup">
+      <label>Recommended Action / Follow Up</label>
+      <textarea placeholder="Describe recommended follow-up action"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="payrollForm">
+  <h2>Payroll Concern Form Template</h2>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Employee Name</label>
+        <input placeholder="Enter employee name">
+      </div>
+      <div class="inputGroup">
+        <label>Payroll Period</label>
+        <input placeholder="Example: May 1 - May 15, 2026">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Concern Type</label>
+        <select>
+          <option>Salary Concern</option>
+          <option>Bonus / Incentive Concern</option>
+          <option>Attendance Deduction Concern</option>
+          <option>Bank Details Update</option>
+          <option>Payment Not Received</option>
+        </select>
+      </div>
+      <div class="inputGroup">
+        <label>Date Submitted</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="inputGroup">
+      <label>Payroll Concern Details</label>
+      <textarea placeholder="Explain payroll concern clearly"></textarea>
+    </div>
+
+    <div class="notice">
+      Payroll concerns must be reviewed and verified before correction, adjustment, or approval.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ackForm">
+  <h2>Employee Acknowledgement Template</h2>
+
+  <p>
+    I acknowledge that I have received, read, and understood the applicable SpinKing Group
+    handbook, policy, SOP, or compliance document.
+  </p>
+
+  <p>
+    I agree to comply with all company policies, procedures, security requirements,
+    confidentiality obligations, and professional standards.
+  </p>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Employee Name</label>
+        <input placeholder="Employee full name">
+      </div>
+      <div class="inputGroup">
+        <label>Department</label>
+        <input placeholder="Department">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Document Acknowledged</label>
+        <input placeholder="Example: Employee Handbook / SOP Center / Compliance Policy">
+      </div>
+      <div class="inputGroup">
+        <label>Date</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Employee Signature</label>
+        <input placeholder="Signature">
+      </div>
+      <div class="inputGroup">
+        <label>HR / Supervisor Signature</label>
+        <input placeholder="Signature">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dailyReport">
+  <h2>Daily Operations Report Template</h2>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Employee / Team Name</label>
+        <input placeholder="Enter name or team">
+      </div>
+      <div class="inputGroup">
+        <label>Shift Date</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Shift Type</label>
+        <select>
+          <option>Morning Shift</option>
+          <option>Afternoon Shift</option>
+          <option>Night Shift</option>
+          <option>Rotating Shift</option>
+          <option>Remote / WFH Shift</option>
+        </select>
+      </div>
+      <div class="inputGroup">
+        <label>Supervisor</label>
+        <input placeholder="Supervisor name">
+      </div>
+    </div>
+
+    <div class="inputGroup">
+      <label>Tasks Completed</label>
+      <textarea placeholder="List completed tasks"></textarea>
+    </div>
+
+    <div class="inputGroup">
+      <label>Issues / Escalations</label>
+      <textarea placeholder="List unresolved issues or escalations"></textarea>
+    </div>
+
+    <div class="inputGroup">
+      <label>End-of-Shift Handover Notes</label>
+      <textarea placeholder="Write handover notes for next shift"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="complianceForm">
+  <h2>Compliance Escalation Form Template</h2>
+
+  <div class="formBox">
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Reported By</label>
+        <input placeholder="Employee name">
+      </div>
+      <div class="inputGroup">
+        <label>Date Reported</label>
+        <input type="date">
+      </div>
+    </div>
+
+    <div class="formRow">
+      <div class="inputGroup">
+        <label>Compliance Concern Type</label>
+        <select>
+          <option>Suspicious Activity</option>
+          <option>Fraud Concern</option>
+          <option>Responsible Gaming Concern</option>
+          <option>Data Protection Concern</option>
+          <option>Policy Breach</option>
+          <option>Unauthorized Access</option>
+        </select>
+      </div>
+      <div class="inputGroup">
+        <label>Risk Level</label>
+        <select>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+          <option>Critical</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="inputGroup">
+      <label>Details of Concern</label>
+      <textarea placeholder="Describe the compliance concern clearly"></textarea>
+    </div>
+
+    <div class="inputGroup">
+      <label>Immediate Action Taken</label>
+      <textarea placeholder="Describe any immediate action taken"></textarea>
+    </div>
+
+    <div class="notice">
+      Compliance concerns must be escalated immediately. Employees must not delete,
+      hide, modify, or externally share compliance-related information.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Template Usage Rules</h2>
+
+  <ul>
+    <li>Templates must be used only for official company purposes.</li>
+    <li>Employees must not alter company forms without authorization.</li>
+    <li>Confidential information must be handled according to company security policy.</li>
+    <li>Completed forms must be submitted to the correct department or supervisor.</li>
+    <li>Forms containing employee, customer, payroll, or compliance information must not be shared externally.</li>
+    <li>Management may update templates according to operational requirements.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Forms Approval Flow</h2>
+
+  <div class="tableBox">
+    <table>
+      <thead>
+        <tr>
+          <th>Form Type</th>
+          <th>First Reviewer</th>
+          <th>Final Approval</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Leave Request</td>
+          <td>Supervisor</td>
+          <td>HR / Management</td>
+        </tr>
+        <tr>
+          <td>Incident Report</td>
+          <td>Supervisor</td>
+          <td>HR / Compliance / Management</td>
+        </tr>
+        <tr>
+          <td>Payroll Concern</td>
+          <td>HR</td>
+          <td>Payroll / Management</td>
+        </tr>
+        <tr>
+          <td>Employee Acknowledgement</td>
+          <td>HR</td>
+          <td>HR Records</td>
+        </tr>
+        <tr>
+          <td>Daily Operations Report</td>
+          <td>Team Leader</td>
+          <td>Supervisor / Operations</td>
+        </tr>
+        <tr>
+          <td>Compliance Escalation</td>
+          <td>Compliance Officer</td>
+          <td>Management</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  <section class="section cms-live-section">
+    <h2>Admin Managed Forms & Templates</h2>
+    <p>Downloadable forms, templates, files, and updates managed from the admin panel.</p>
+    <div id="formsandtemplatesContainer" class="cms-live-grid" data-cms-section="formsandtemplates">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+<footer class="footer">
+  <p><strong>SpinKing Group Forms & Templates Center</strong></p>
+  <p>HR Forms • Leave Requests • Payroll Support • Incident Reports • Compliance Templates</p>
+  <p>© 2026 SpinKing Group. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("formsandtemplates", "formsandtemplatesContainer");
+</script>
+</body>
+</html>

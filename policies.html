@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpinKing Group Policies Center</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#f5c542;
+  --gold2:#9b6b12;
+  --line:#8a620b;
+  --text:#f5f5f5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(circle at top,#1a1305 0%,#050607 45%,#000 100%);
+  color:var(--text);
+  line-height:1.7;
+}
+
+.wrapper{
+  max-width:1250px;
+  margin:auto;
+  padding:30px 18px 70px;
+}
+
+.hero{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:45px 35px;
+  background:
+    linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.95)),
+    url("assets/spinking2-logo.png") right center/contain no-repeat;
+  box-shadow:0 0 35px rgba(245,197,66,.18);
+}
+
+.logo{
+  width:150px;
+  filter:drop-shadow(0 0 18px rgba(245,197,66,.6));
+  margin-bottom:15px;
+}
+
+.badge{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:50px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-shadow:0 0 18px rgba(245,197,66,.45);
+}
+
+.hero h2{
+  font-family:Georgia,serif;
+  letter-spacing:5px;
+  font-size:26px;
+}
+
+.hero p{
+  max-width:760px;
+  margin-top:18px;
+  color:#e8e8e8;
+}
+
+.actions{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn{
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.goldBtn{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#050505;
+  box-shadow:0 0 18px rgba(245,197,66,.35);
+}
+
+.darkBtn{
+  background:#080808;
+  color:var(--gold);
+  border:1px solid var(--line);
+}
+
+.section{
+  margin-top:24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(0,0,0,.58);
+  padding:28px;
+}
+
+.section h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(245,197,66,.35);
+}
+
+.section h3{
+  color:var(--gold);
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.section p{
+  color:#e5e5e5;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:22px;
+  background:linear-gradient(180deg,#111,#060606);
+  min-height:190px;
+}
+
+.card i{
+  font-size:34px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+ul{
+  margin-left:22px;
+  margin-top:8px;
+}
+
+li{
+  margin-bottom:7px;
+  color:#e4e4e4;
+}
+
+.tableBox{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:760px;
+}
+
+th,td{
+  border:1px solid rgba(245,197,66,.25);
+  padding:14px;
+  text-align:left;
+  color:#e8e8e8;
+}
+
+th{
+  background:#151006;
+  color:var(--gold);
+}
+
+.notice{
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin-top:15px;
+  background:rgba(245,197,66,.05);
+}
+
+.footer{
+  margin-top:35px;
+  text-align:center;
+  color:#aaa;
+}
+
+.footer strong{
+  color:var(--gold);
+}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:36px}
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero{
+    padding:28px 20px;
+    background-position:center;
+    background-size:420px;
+  }
+  .hero h1{font-size:32px}
+  .hero h2{font-size:19px;letter-spacing:3px}
+}
+
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header class="hero">
+  <img class="logo" src="assets/spinking1-logo.png" alt="SpinKing Group Logo">
+
+  <div class="badge">
+    <i class="fa-regular fa-file-lines"></i> SPINKING GROUP POLICY CENTER
+  </div>
+
+  <h1>POLICIES CENTER</h1>
+  <h2>WORKPLACE RULES • SECURITY • HR • OPERATIONS • COMPLIANCE</h2>
+
+  <p>
+    The Policies Center is the official reference hub for SpinKing Group rules,
+    employee standards, operational policies, security requirements, workplace conduct,
+    and responsible gaming-related internal guidelines.
+  </p>
+
+  <div class="actions">
+    <a class='btn darkBtn' href='/'><i class="fa-solid fa-house"></i> BACK TO DASHBOARD</a>
+    <a class='btn goldBtn' href='/handbook'><i class="fa-solid fa-book-open"></i> VIEW HANDBOOK</a>
+  </div>
+</header>
+<div id="policiesContainer" class="cms-live-grid"></div>
+<section class="section">
+  <h2>Policy Center Purpose</h2>
+  <p>
+    The Policy Center exists to help all employees understand the company rules and
+    standards that govern daily work, professional conduct, attendance, security,
+    data protection, remote work, performance expectations, and compliance behavior.
+  </p>
+  <p>
+    Employees are expected to read, understand, and follow all applicable policies.
+    Failure to comply with company policies may result in disciplinary action.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Core Policy Categories</h2>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-user-tie"></i>
+      <h3>Workplace Conduct Policy</h3>
+      <p>Professional behavior, respect, teamwork, communication standards, and prohibited conduct.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>Attendance Policy</h3>
+      <p>Shift compliance, lateness, absences, leave notice, attendance tracking, and punctuality.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-laptop-house"></i>
+      <h3>Remote Work Policy</h3>
+      <p>WFH standards, workspace rules, camera monitoring, internet requirements, and productivity.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Security Policy</h3>
+      <p>Password safety, system access, device protection, confidential files, and incident reporting.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-file-signature"></i>
+      <h3>Confidentiality Policy</h3>
+      <p>Protection of customer data, company records, employee documents, and internal procedures.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <h3>Compliance Policy</h3>
+      <p>Responsible gaming, fraud prevention, ethical conduct, AML/KYC awareness, and escalation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Workplace Conduct Policy</h2>
+
+  <p>
+    All employees are expected to conduct themselves professionally and respectfully.
+    Workplace behavior must reflect SpinKing Group values of professionalism,
+    integrity, accountability, teamwork, innovation, and confidentiality.
+  </p>
+
+  <h3>Required Conduct</h3>
+  <ul>
+    <li>Treat colleagues, customers, and management with respect.</li>
+    <li>Communicate clearly, professionally, and responsibly.</li>
+    <li>Follow lawful and reasonable management instructions.</li>
+    <li>Support a positive and cooperative team culture.</li>
+    <li>Protect the company reputation at all times.</li>
+    <li>Maintain honesty in all work-related communications and reports.</li>
+  </ul>
+
+  <h3>Prohibited Conduct</h3>
+  <ul>
+    <li>Fraudulent activity or dishonest reporting</li>
+    <li>Harassment, bullying, discrimination, or intimidation</li>
+    <li>Threats, violence, or abusive behavior</li>
+    <li>Unauthorized account access</li>
+    <li>Theft, misuse, or damage of company property</li>
+    <li>Sharing confidential information without authorization</li>
+    <li>Substance abuse during working hours</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Attendance & Punctuality Policy</h2>
+
+  <p>
+    Employees must report to work on time and follow their assigned schedule.
+    Attendance is an important part of operational discipline and team reliability.
+  </p>
+
+  <h3>Attendance Rules</h3>
+  <ul>
+    <li>Employees must follow assigned morning, afternoon, night, rotating, remote, or hybrid shifts.</li>
+    <li>Employees must notify their supervisor as early as possible for delays or emergencies.</li>
+    <li>Repeated lateness may result in HR review and disciplinary action.</li>
+    <li>Unauthorized absence may result in warnings, suspension, or termination.</li>
+    <li>Employees must follow approved leave request procedures.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Leave Policy</h2>
+
+  <p>
+    Employees may request leave subject to company approval and operational requirements.
+    Leave must be requested through the proper internal process.
+  </p>
+
+  <div class="tableBox">
+    <table>
+      <thead>
+        <tr>
+          <th>Leave Type</th>
+          <th>Purpose</th>
+          <th>Approval Requirement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sick Leave</td>
+          <td>For illness or health-related absence.</td>
+          <td>Supervisor / HR approval required.</td>
+        </tr>
+        <tr>
+          <td>Vacation Leave</td>
+          <td>Planned personal leave or rest period.</td>
+          <td>Advance approval required.</td>
+        </tr>
+        <tr>
+          <td>Emergency Leave</td>
+          <td>Urgent personal or family emergency.</td>
+          <td>Immediate notification required.</td>
+        </tr>
+        <tr>
+          <td>Unpaid Leave</td>
+          <td>Approved leave without salary compensation.</td>
+          <td>Management approval required.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Remote Work / WFH Policy</h2>
+
+  <p>
+    SpinKing Group supports remote and hybrid work arrangements while maintaining
+    professional operational standards, security requirements, and productivity expectations.
+  </p>
+
+  <h3>Remote Work Requirements</h3>
+  <ul>
+    <li>Stable internet connection</li>
+    <li>Approved work device and software</li>
+    <li>Quiet and professional workspace</li>
+    <li>Reachability during assigned working hours</li>
+    <li>Compliance with security and confidentiality policies</li>
+  </ul>
+
+  <h3>Camera & Monitoring Rules</h3>
+  <ul>
+    <li>Employees may be required to attend video meetings.</li>
+    <li>Employees may be required to remain visible during monitoring sessions.</li>
+    <li>Productivity tracking systems may be used for work monitoring.</li>
+    <li>Workspaces must have proper lighting and minimal distractions.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Payroll & Compensation Policy</h2>
+
+  <h3>Payroll Rules</h3>
+  <ul>
+    <li>Salaries are processed according to company payroll schedules.</li>
+    <li>Employees are responsible for accurate banking and payment information.</li>
+    <li>Payroll concerns must be reported to HR promptly.</li>
+    <li>Unauthorized payroll manipulation is strictly prohibited.</li>
+  </ul>
+
+  <h3>Incentives & Bonuses</h3>
+  <ul>
+    <li>Performance bonuses</li>
+    <li>Attendance incentives</li>
+    <li>KPI incentives</li>
+    <li>Night differential incentives</li>
+    <li>Operational achievement bonuses</li>
+  </ul>
+
+  <div class="notice">
+    All bonuses remain subject to attendance compliance, KPI performance,
+    operational standards, management approval, and company performance.
+  </div>
+</section>
+
+<section class="section">
+  <h2>IT & Security Policy</h2>
+
+  <h3>Password & Access Rules</h3>
+  <ul>
+    <li>Use strong passwords and protect login credentials.</li>
+    <li>Never share passwords, OTPs, tokens, system links, or account access.</li>
+    <li>Enable multi-factor authentication where required.</li>
+    <li>Use only approved company systems and communication channels.</li>
+    <li>Report suspicious login activity immediately.</li>
+  </ul>
+
+  <h3>Device Security Rules</h3>
+  <ul>
+    <li>Secure devices against unauthorized access.</li>
+    <li>Do not install unauthorized software.</li>
+    <li>Do not save confidential files in unauthorized storage.</li>
+    <li>Report lost devices, malware, or security incidents immediately.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Confidentiality & NDA Policy</h2>
+
+  <p>
+    All employees are required to protect confidential company information during and
+    after employment.
+  </p>
+
+  <h3>Confidential Information Includes:</h3>
+  <ul>
+    <li>Customer information</li>
+    <li>Financial information</li>
+    <li>Internal reports</li>
+    <li>Company procedures</li>
+    <li>Employee records</li>
+    <li>Gaming operational data</li>
+    <li>System credentials and access links</li>
+  </ul>
+
+  <h3>Confidentiality Rules</h3>
+  <ul>
+    <li>Do not share screenshots externally.</li>
+    <li>Do not copy internal documents without approval.</li>
+    <li>Do not discuss confidential matters outside authorized channels.</li>
+    <li>Do not disclose customer, employee, or company data without authorization.</li>
+  </ul>
+
+  <div class="notice">
+    Violation of confidentiality policies may result in immediate disciplinary action,
+    termination, or legal consequences.
+  </div>
+</section>
+
+<section class="section">
+  <h2>Performance & KPI Policy</h2>
+
+  <p>
+    SpinKing Group maintains high operational standards. Employees are expected to meet
+    assigned KPIs, maintain productivity, follow procedures, and support service quality.
+  </p>
+
+  <h3>Performance Review Areas</h3>
+  <ul>
+    <li>Attendance and punctuality</li>
+    <li>Productivity and task completion</li>
+    <li>Quality assurance scoring</li>
+    <li>Supervisor feedback</li>
+    <li>Team collaboration</li>
+    <li>Customer interaction standards</li>
+    <li>Compliance with company procedures</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Responsible Gaming & Compliance Policy</h2>
+
+  <p>
+    SpinKing Group supports responsible and ethical gaming practices. Employees must
+    follow internal compliance procedures, protect customer welfare, and report suspicious
+    activity when required.
+  </p>
+
+  <h3>Compliance Responsibilities</h3>
+  <ul>
+    <li>Follow responsible gaming standards.</li>
+    <li>Protect customer welfare and privacy.</li>
+    <li>Report suspicious or high-risk activity.</li>
+    <li>Never bypass security, verification, or approval procedures.</li>
+    <li>Maintain ethical and professional conduct.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Social Media & Public Communication Policy</h2>
+
+  <p>
+    Employees must not represent SpinKing Group publicly unless authorized.
+    Company information must never be posted, shared, or discussed online without approval.
+  </p>
+
+  <h3>Employees Must Not:</h3>
+  <ul>
+    <li>Post confidential company information online.</li>
+    <li>Share customer screenshots or employee data.</li>
+    <li>Use company logos or branding without permission.</li>
+    <li>Make public statements on behalf of the company without authorization.</li>
+    <li>Discuss internal operations, systems, disputes, or management decisions online.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Conflict of Interest Policy</h2>
+
+  <p>
+    Employees must avoid activities that may conflict with company interests, operations,
+    customer trust, or employee responsibilities.
+  </p>
+
+  <h3>Examples of Conflict of Interest</h3>
+  <ul>
+    <li>Working with competitors without disclosure or approval.</li>
+    <li>Using company information for personal benefit.</li>
+    <li>Accepting unauthorized gifts, rewards, or payments.</li>
+    <li>Helping customers or third parties bypass company rules.</li>
+    <li>Using company time, systems, or resources for personal business.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Disciplinary Policy</h2>
+
+  <p>
+    Policy violations may result in disciplinary action based on the severity,
+    frequency, and impact of the incident.
+  </p>
+
+  <h3>Possible Disciplinary Actions</h3>
+  <ul>
+    <li>Coaching or retraining</li>
+    <li>Verbal warning</li>
+    <li>Written warning</li>
+    <li>Suspension</li>
+    <li>Termination</li>
+    <li>Legal action when necessary</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Policy Updates & Management Rights</h2>
+
+  <p>
+    SpinKing Group reserves the right to update policies, modify procedures,
+    conduct investigations, monitor company systems and operations, and enforce
+    disciplinary measures according to business and operational requirements.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Policy Acknowledgement</h2>
+
+  <p>
+    Employees are responsible for reading, understanding, and following all company
+    policies and procedures.
+  </p>
+
+  <div class="notice">
+    By continuing employment or operational work with SpinKing Group, employees
+    acknowledge their responsibility to comply with all company policies, security
+    requirements, confidentiality obligations, and professional standards.
+  </div>
+</section>
+
+  <section class="section cms-live-section">
+    <h2>Admin Managed Policy Updates</h2>
+    <p>Policy cards, files, notices, and documents managed from the admin panel.</p>
+    <div id="policiesContainer" class="cms-live-grid" data-cms-section="policies">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+<footer class="footer">
+  <p><strong>SpinKing Group Policies Center</strong></p>
+  <p>Workplace Conduct • Attendance • Payroll • Security • Confidentiality • Compliance</p>
+  <p>© 2026 SpinKing Group. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("policies", "policiesContainer");
+</script>
+</body>
+</html>

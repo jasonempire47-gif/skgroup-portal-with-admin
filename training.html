@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Center | SpinKing Group</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #2b2104, #030303 45%, #000);
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      padding: 26px 22px;
+    }
+
+    .gold-box {
+      border: 1px solid #9d7600;
+      border-radius: 22px;
+      background: rgba(0, 0, 0, 0.88);
+      padding: 34px 43px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px rgba(255, 190, 30, 0.08);
+    }
+
+    .logo {
+      width: 210px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      color: #ffcc25;
+      letter-spacing: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 21px;
+      margin-bottom: 35px;
+    }
+
+    .eyebrow span {
+      margin-right: 10px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 66px;
+      color: #ffd34d;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(255, 204, 55, 0.65);
+      margin-bottom: 25px;
+    }
+
+    .subtitle {
+      font-family: Georgia, serif;
+      font-size: 33px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .intro {
+      max-width: 900px;
+      font-size: 21px;
+      line-height: 1.6;
+      margin-bottom: 34px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 20px 28px;
+      border-radius: 8px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-outline {
+      border: 1px solid #b88a00;
+      color: #ffcc25;
+      background: #050505;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe486, #b98212);
+      color: #000;
+      box-shadow: 0 0 24px rgba(255, 205, 70, 0.35);
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      color: #ffd34d;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 204, 37, 0.45);
+      padding-bottom: 18px;
+    }
+
+    h3 {
+      color: #ffcc25;
+      font-size: 23px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    p, li {
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .card {
+      border: 1px solid rgba(255, 204, 37, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .step {
+      border-left: 5px solid #ffcc25;
+      padding: 20px 24px;
+      background: rgba(255, 204, 37, 0.06);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th, td {
+      border: 1px solid rgba(255, 204, 37, 0.25);
+      padding: 16px;
+      font-size: 18px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(255, 204, 37, 0.15);
+      color: #ffcc25;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      text-align: center;
+      color: #d8c37c;
+      font-size: 15px;
+      padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 14px;
+      }
+
+      .gold-box {
+        padding: 26px 22px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .subtitle {
+        font-size: 23px;
+        letter-spacing: 4px;
+      }
+
+      .intro, p, li {
+        font-size: 17px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+  <section class="gold-box">
+    <img src="spinking1-logo.png" alt="SpinKing Group Logo" class="logo">
+
+    <div class="eyebrow">
+      <span>🎓</span> SPINKING GROUP EMPLOYEE TRAINING CENTER
+    </div>
+
+    <h1>Training Center</h1>
+
+    <div class="subtitle">
+      ONBOARDING • SKILLS • COMPLIANCE • PERFORMANCE DEVELOPMENT
+    </div>
+
+    <p class="intro">
+      The Training Center is the official guide for SpinKing Group employee development,
+      new staff onboarding, operational training, compliance awareness, service standards,
+      leadership preparation, and continuous performance improvement.
+    </p>
+
+    <div class="buttons">
+      <a class='btn btn-outline' href='/'>🏠 Back To Dashboard</a>
+      <a class='btn btn-gold' href='/handbook'>📖 View Handbook</a>
+    </div>
+  </section>
+<div id="trainingContainer" class="cms-live-grid"></div>
+  <section class="gold-box">
+    <h2>Training Center Purpose</h2>
+    <p>
+      The purpose of the Training Center is to ensure all employees are properly prepared,
+      professionally guided, and fully aligned with SpinKing Group standards before handling
+      daily operational responsibilities.
+    </p>
+  </section>
+
+  <section class="gold-box">
+    <h2>Training Objectives</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Employee Readiness</h3>
+        <p>Prepare every staff member to understand company rules, assigned duties, team structure, and work expectations.</p>
+      </div>
+      <div class="card">
+        <h3>Operational Accuracy</h3>
+        <p>Train employees to follow correct workflows, reduce mistakes, complete tasks properly, and report issues clearly.</p>
+      </div>
+      <div class="card">
+        <h3>Compliance Awareness</h3>
+        <p>Educate staff about confidentiality, account security, fraud prevention, responsible gaming, and incident reporting.</p>
+      </div>
+      <div class="card">
+        <h3>Performance Growth</h3>
+        <p>Improve employee confidence, communication, productivity, accountability, and long-term career development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>New Employee Training Roadmap</h2>
+
+    <div class="timeline">
+      <div class="step">
+        <h3>Day 1 — Company Orientation</h3>
+        <p>Introduction to SpinKing Group, company vision, workplace culture, employee conduct, attendance rules, HR policies, and team expectations.</p>
+      </div>
+
+      <div class="step">
+        <h3>Day 2 — Department & Role Training</h3>
+        <p>Review assigned responsibilities, daily workflow, communication channels, supervisor instructions, reporting format, and work quality standards.</p>
+      </div>
+
+      <div class="step">
+        <h3>Day 3 — Compliance & Security Training</h3>
+        <p>Training on data privacy, confidentiality, password protection, customer information handling, suspicious activity reporting, and policy violations.</p>
+      </div>
+
+      <div class="step">
+        <h3>Week 1 — Supervised Practical Training</h3>
+        <p>Employee performs actual tasks under supervisor monitoring with correction, coaching, and daily feedback.</p>
+      </div>
+
+      <div class="step">
+        <h3>Week 2 — Performance Review</h3>
+        <p>Supervisor reviews attendance, attitude, task accuracy, response time, communication, compliance, and readiness for independent work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Core Training Modules</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Company Culture</h3>
+        <ul>
+          <li>Mission, vision, and values</li>
+          <li>Professional behavior</li>
+          <li>Teamwork and accountability</li>
+          <li>Respectful communication</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Customer Service</h3>
+        <ul>
+          <li>VIP client communication</li>
+          <li>Fast response handling</li>
+          <li>Complaint management</li>
+          <li>Professional tone and patience</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Operations Training</h3>
+        <ul>
+          <li>Daily workflow</li>
+          <li>Task assignment</li>
+          <li>Shift handover</li>
+          <li>Supervisor escalation</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Security Training</h3>
+        <ul>
+          <li>Password protection</li>
+          <li>Account access control</li>
+          <li>Device safety</li>
+          <li>Confidential data handling</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Compliance Training</h3>
+        <ul>
+          <li>Responsible gaming awareness</li>
+          <li>Anti-fraud monitoring</li>
+          <li>Internal documentation</li>
+          <li>Incident reporting</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Performance Training</h3>
+        <ul>
+          <li>KPI understanding</li>
+          <li>Accuracy standards</li>
+          <li>Attendance expectations</li>
+          <li>Coaching and improvement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Training Matrix</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Training Area</th>
+          <th>Required For</th>
+          <th>Frequency</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Company Orientation</td>
+          <td>All New Employees</td>
+          <td>Upon Hiring</td>
+          <td>Introduce company rules, culture, and expectations.</td>
+        </tr>
+        <tr>
+          <td>Role-Based Training</td>
+          <td>Assigned Department Staff</td>
+          <td>Upon Assignment</td>
+          <td>Prepare employees for specific department duties.</td>
+        </tr>
+        <tr>
+          <td>Compliance Training</td>
+          <td>All Employees</td>
+          <td>Monthly / Quarterly</td>
+          <td>Maintain legal, ethical, privacy, and security awareness.</td>
+        </tr>
+        <tr>
+          <td>Customer Handling</td>
+          <td>Support, Admin, VIP Teams</td>
+          <td>Monthly</td>
+          <td>Improve communication and complaint resolution.</td>
+        </tr>
+        <tr>
+          <td>Supervisor Training</td>
+          <td>Team Leaders / Supervisors</td>
+          <td>Quarterly</td>
+          <td>Strengthen coaching, reporting, and team monitoring skills.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="gold-box">
+    <h2>Employee Training Rules</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Attendance</h3>
+        <p>Employees must attend all assigned training sessions on time. Absence without approval may affect performance evaluation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Participation</h3>
+        <p>Employees must listen carefully, ask questions, complete exercises, and apply training instructions correctly.</p>
+      </div>
+
+      <div class="card">
+        <h3>Assessment</h3>
+        <p>Supervisors may conduct quizzes, role-play, practical tests, or live task reviews after training.</p>
+      </div>
+
+      <div class="card">
+        <h3>Confidentiality</h3>
+        <p>Training materials, internal procedures, system access, and operational methods must not be shared outside the company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Employee Training Checklist</h2>
+
+    <ul>
+      <li>Employee completed company orientation.</li>
+      <li>Employee understands assigned role and responsibilities.</li>
+      <li>Employee reviewed handbook, HR policies, and SOP rules.</li>
+      <li>Employee completed system and workflow training.</li>
+      <li>Employee completed compliance and security training.</li>
+      <li>Employee understands reporting and escalation procedures.</li>
+      <li>Employee understands confidentiality and data protection rules.</li>
+      <li>Supervisor completed first-week training evaluation.</li>
+    </ul>
+  </section>
+
+  <section class="gold-box">
+    <h2>Supervisor Training Responsibilities</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Coach</h3>
+        <p>Guide employees step by step and explain both the task and the reason behind the process.</p>
+      </div>
+
+      <div class="card">
+        <h3>Monitor</h3>
+        <p>Observe employee performance, response time, accuracy, communication, attendance, and compliance behavior.</p>
+      </div>
+
+      <div class="card">
+        <h3>Correct</h3>
+        <p>Provide professional feedback, document repeated mistakes, and help employees improve before disciplinary action is needed.</p>
+      </div>
+
+      <div class="card">
+        <h3>Report</h3>
+        <p>Submit training progress, concerns, improvement plans, and readiness recommendations to management or HR.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gold-box">
+    <h2>Training Completion Standard</h2>
+    <p>
+      An employee is considered training-complete after attending all required sessions,
+      demonstrating understanding of company policies, following SOPs correctly,
+      passing supervisor observation, and showing readiness to perform assigned duties
+      with minimal supervision.
+    </p>
+  </section>
+
+  <section class="gold-box cms-live-section">
+    <h2>Admin Managed Training Updates</h2>
+    <p>Training cards, files, images, and resources managed from the admin panel.</p>
+    <div id="trainingContainer" class="cms-live-grid" data-cms-section="training">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+  <div class="footer">
+    © 2026 SpinKing Group · Training Center · One Team · One Vision · One Goal
+  </div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("training", "trainingContainer");
+</script>
+</body>
+</html>

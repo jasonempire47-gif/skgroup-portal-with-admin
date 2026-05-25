@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpinKing Group SOP Center</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#f5c542;
+  --gold2:#9b6b12;
+  --line:#8a620b;
+  --text:#f5f5f5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(circle at top,#1a1305 0%,#050607 45%,#000 100%);
+  color:var(--text);
+  line-height:1.7;
+}
+
+.wrapper{
+  max-width:1250px;
+  margin:auto;
+  padding:30px 18px 70px;
+}
+
+.hero{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:45px 35px;
+  background:
+    linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.95)),
+    url("assets/spinking2-logo.png") right center/contain no-repeat;
+  box-shadow:0 0 35px rgba(245,197,66,.18);
+}
+
+.logo{
+  width:150px;
+  filter:drop-shadow(0 0 18px rgba(245,197,66,.6));
+  margin-bottom:15px;
+}
+
+.badge{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:50px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-shadow:0 0 18px rgba(245,197,66,.45);
+}
+
+.hero h2{
+  font-family:Georgia,serif;
+  letter-spacing:5px;
+  font-size:26px;
+}
+
+.hero p{
+  max-width:700px;
+  margin-top:18px;
+  color:#e8e8e8;
+}
+
+.actions{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn{
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.goldBtn{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#050505;
+  box-shadow:0 0 18px rgba(245,197,66,.35);
+}
+
+.darkBtn{
+  background:#080808;
+  color:var(--gold);
+  border:1px solid var(--line);
+}
+
+.section{
+  margin-top:24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(0,0,0,.58);
+  padding:28px;
+}
+
+.section h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(245,197,66,.35);
+}
+
+.section h3{
+  color:var(--gold);
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.section p{
+  color:#e5e5e5;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:22px;
+  background:linear-gradient(180deg,#111,#060606);
+  min-height:185px;
+}
+
+.card i{
+  font-size:34px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+ul{
+  margin-left:22px;
+  margin-top:8px;
+}
+
+li{
+  margin-bottom:7px;
+  color:#e4e4e4;
+}
+
+.tableBox{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:760px;
+}
+
+th,td{
+  border:1px solid rgba(245,197,66,.25);
+  padding:14px;
+  text-align:left;
+  color:#e8e8e8;
+}
+
+th{
+  background:#151006;
+  color:var(--gold);
+}
+
+.notice{
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin-top:15px;
+  background:rgba(245,197,66,.05);
+}
+
+.footer{
+  margin-top:35px;
+  text-align:center;
+  color:#aaa;
+}
+
+.footer strong{color:var(--gold)}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:36px}
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:28px 20px;background-position:center;background-size:420px}
+  .hero h1{font-size:32px}
+  .hero h2{font-size:19px;letter-spacing:3px}
+}
+
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header class="hero">
+  <img class="logo" src="assets/spinking1-logo.png" alt="SpinKing Group Logo">
+
+  <div class="badge">
+    <i class="fa-solid fa-sitemap"></i> SPINKING GROUP STANDARD OPERATING PROCEDURES
+  </div>
+
+  <h1>SOP CENTER</h1>
+  <h2>OPERATIONS • REPORTING • ESCALATION • COMPLIANCE WORKFLOW</h2>
+
+  <p>
+    The SOP Center is the official guide for SpinKing Group operational procedures,
+    daily workflows, reporting rules, escalation channels, security standards,
+    and VIP gaming industry service expectations.
+  </p>
+
+  <div class="actions">
+    <a class='btn darkBtn' href='/'><i class="fa-solid fa-house"></i> BACK TO DASHBOARD</a>
+    <a class='btn goldBtn' href='/handbook'><i class="fa-solid fa-book-open"></i> VIEW HANDBOOK</a>
+  </div>
+</header>
+<div id="sopcenterContainer" class="cms-live-grid"></div>
+<section class="section">
+  <h2>SOP Center Purpose</h2>
+  <p>
+    The purpose of the SOP Center is to ensure all employees follow consistent,
+    professional, secure, and compliant operating procedures across every department.
+  </p>
+  <p>
+    All team members are expected to understand and follow these procedures during
+    daily operations, customer handling, reporting, system usage, and issue escalation.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Core SOP Categories</h2>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-clipboard-list"></i>
+      <h3>Daily Operations SOP</h3>
+      <p>Start-of-shift checks, task assignment, productivity tracking, report submission, and end-of-shift handover.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-user-shield"></i>
+      <h3>VIP Customer Handling</h3>
+      <p>Professional communication, priority support, customer privacy, escalation rules, and service quality standards.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Incident Escalation</h3>
+      <p>Procedure for reporting fraud attempts, customer disputes, technical issues, security alerts, and urgent cases.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>KPI Reporting</h3>
+      <p>Daily performance updates, attendance logs, productivity tracking, quality monitoring, and supervisor review.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Security SOP</h3>
+      <p>Password protection, system access control, device security, confidentiality, and data protection rules.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Compliance SOP</h3>
+      <p>Responsible gaming, suspicious activity reporting, customer welfare, internal checks, and compliance monitoring.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Daily Operations SOP</h2>
+
+  <h3>Start of Shift</h3>
+  <ul>
+    <li>Check attendance and confirm shift availability.</li>
+    <li>Log in to approved work systems only.</li>
+    <li>Review announcements, updates, and supervisor instructions.</li>
+    <li>Prepare required trackers, reports, and communication tools.</li>
+    <li>Confirm internet connection, device readiness, and workspace setup.</li>
+  </ul>
+
+  <h3>During Shift</h3>
+  <ul>
+    <li>Follow assigned responsibilities and operational priorities.</li>
+    <li>Maintain active communication with supervisors and team members.</li>
+    <li>Update trackers accurately and on time.</li>
+    <li>Handle customer or operational matters professionally.</li>
+    <li>Report delays, unusual activity, or system issues immediately.</li>
+  </ul>
+
+  <h3>End of Shift</h3>
+  <ul>
+    <li>Submit required daily reports.</li>
+    <li>Complete handover notes for the next shift.</li>
+    <li>Report unresolved issues to the supervisor.</li>
+    <li>Log out of company systems securely.</li>
+    <li>Confirm completion of assigned tasks.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>VIP Customer Handling SOP</h2>
+
+  <p>
+    VIP customers must be handled with professionalism, discretion, urgency, and respect.
+    Employees must protect customer privacy and follow all company-approved communication rules.
+  </p>
+
+  <h3>Customer Communication Standards</h3>
+  <ul>
+    <li>Use polite, professional, and clear language at all times.</li>
+    <li>Never argue with customers or use offensive language.</li>
+    <li>Escalate sensitive concerns instead of making unauthorized decisions.</li>
+    <li>Protect customer identity and account information.</li>
+    <li>Record important customer interactions when required by procedure.</li>
+  </ul>
+
+  <h3>VIP Priority Handling</h3>
+  <ul>
+    <li>Respond quickly to VIP concerns.</li>
+    <li>Confirm details carefully before taking action.</li>
+    <li>Escalate high-value or sensitive matters to supervisors.</li>
+    <li>Maintain confidentiality at all times.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Incident Escalation SOP</h2>
+
+  <p>
+    Employees must escalate operational issues through the correct chain of command.
+    Serious matters must never be ignored, delayed, or handled without authorization.
+  </p>
+
+  <div class="tableBox">
+    <table>
+      <thead>
+        <tr>
+          <th>Incident Type</th>
+          <th>Required Action</th>
+          <th>Escalation Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Technical Issue</td>
+          <td>Report details, screenshot if allowed, and notify supervisor.</td>
+          <td>Supervisor / IT Support</td>
+        </tr>
+        <tr>
+          <td>Customer Dispute</td>
+          <td>Document concern and escalate before taking final action.</td>
+          <td>Supervisor / Operations</td>
+        </tr>
+        <tr>
+          <td>Fraud Attempt</td>
+          <td>Stop processing, preserve information, and report immediately.</td>
+          <td>Compliance / Management</td>
+        </tr>
+        <tr>
+          <td>Security Concern</td>
+          <td>Do not share details externally. Report through secure channel.</td>
+          <td>Security / Management</td>
+        </tr>
+        <tr>
+          <td>Policy Violation</td>
+          <td>Document concern and notify supervisor or HR.</td>
+          <td>HR / Management</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Reporting SOP</h2>
+
+  <h3>Daily Reports</h3>
+  <ul>
+    <li>Attendance summary</li>
+    <li>Task completion report</li>
+    <li>Customer support summary</li>
+    <li>Issue or incident report</li>
+    <li>KPI or productivity update</li>
+    <li>End-of-shift handover report</li>
+  </ul>
+
+  <h3>Report Quality Standards</h3>
+  <ul>
+    <li>Reports must be accurate, complete, and submitted on time.</li>
+    <li>Do not submit false, incomplete, or misleading information.</li>
+    <li>Use approved company templates when required.</li>
+    <li>Escalate urgent concerns immediately instead of waiting for daily reports.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Security & System Access SOP</h2>
+
+  <h3>System Access Rules</h3>
+  <ul>
+    <li>Use only authorized company accounts and systems.</li>
+    <li>Never share passwords, OTPs, system links, or login credentials.</li>
+    <li>Do not access accounts or systems outside your assigned role.</li>
+    <li>Log out properly after every shift.</li>
+    <li>Report suspicious login activity immediately.</li>
+  </ul>
+
+  <h3>Device Security</h3>
+  <ul>
+    <li>Keep devices locked when not in use.</li>
+    <li>Do not install unauthorized software.</li>
+    <li>Do not store confidential company files on personal devices without approval.</li>
+    <li>Report lost devices, malware, or security alerts immediately.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Responsible Gaming & Compliance SOP</h2>
+
+  <p>
+    SpinKing Group supports responsible, ethical, and compliant gaming operations.
+    Employees must act professionally and report any concern that may affect customer welfare,
+    company integrity, or legal compliance.
+  </p>
+
+  <ul>
+    <li>Follow responsible gaming standards.</li>
+    <li>Protect customer welfare and privacy.</li>
+    <li>Report suspicious activity or unusual behavior.</li>
+    <li>Do not assist fraudulent, abusive, or prohibited behavior.</li>
+    <li>Follow management instructions for sensitive compliance matters.</li>
+  </ul>
+
+  <div class="notice">
+    Compliance-related issues must be escalated immediately. Employees must not conceal,
+    modify, delete, or ignore information related to suspicious activity or policy violations.
+  </div>
+</section>
+
+<section class="section">
+  <h2>Supervisor & Team Leader SOP</h2>
+
+  <h3>Supervisor Responsibilities</h3>
+  <ul>
+    <li>Monitor attendance and shift discipline.</li>
+    <li>Assign daily tasks and operational priorities.</li>
+    <li>Review productivity and KPI performance.</li>
+    <li>Support agents with operational issues.</li>
+    <li>Prepare daily summary and escalation reports.</li>
+    <li>Maintain professional team communication.</li>
+  </ul>
+
+  <h3>Team Leader Reporting</h3>
+  <ul>
+    <li>Daily attendance confirmation</li>
+    <li>Performance issues</li>
+    <li>System or operational concerns</li>
+    <li>Staff behavior concerns</li>
+    <li>Training needs and coaching feedback</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Remote Work SOP</h2>
+
+  <ul>
+    <li>Employees must remain reachable during working hours.</li>
+    <li>Camera visibility may be required during monitoring sessions.</li>
+    <li>Workspace must be quiet, professional, and low-distraction.</li>
+    <li>Internet connection must be stable enough for assigned work.</li>
+    <li>Employees must report power, internet, or device issues immediately.</li>
+    <li>Confidential work must not be performed in public or unsecured locations.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>SOP Violation Handling</h2>
+
+  <p>
+    Failure to follow SOPs may result in coaching, written warning, suspension,
+    or termination depending on severity.
+  </p>
+
+  <h3>Common SOP Violations</h3>
+  <ul>
+    <li>Failure to submit reports</li>
+    <li>Unauthorized system access</li>
+    <li>Ignoring escalation procedure</li>
+    <li>Late or incomplete handover</li>
+    <li>Sharing confidential information</li>
+    <li>False reporting or manipulated records</li>
+    <li>Unprofessional customer handling</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>SOP Acknowledgement</h2>
+
+  <p>
+    Employees are required to understand and follow all operational procedures provided by
+    SpinKing Group. SOPs may be updated from time to time according to operational,
+    compliance, security, and management requirements.
+  </p>
+
+  <div class="notice">
+    By continuing employment or operational work with SpinKing Group, employees acknowledge
+    their responsibility to follow company SOPs and cooperate with management instructions.
+  </div>
+</section>
+
+  <section class="section cms-live-section">
+    <h2>Admin Managed SOP Updates</h2>
+    <p>SOP documents, process cards, files, and updates managed from the admin panel.</p>
+    <div id="sopcenterContainer" class="cms-live-grid" data-cms-section="sopcenter">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+<footer class="footer">
+  <p><strong>SpinKing Group SOP Center</strong></p>
+  <p>Operations • Reporting • Escalation • Compliance • Security • VIP Service Standards</p>
+  <p>© 2026 SpinKing Group. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("sopcenter", "sopcenterContainer");
+</script>
+</body>
+</html>

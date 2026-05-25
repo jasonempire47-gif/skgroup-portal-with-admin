@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpinKing Group Admin Login</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="loginPage">
+
+<div class="loginShell">
+  <div class="loginCard">
+    <div class="loginLogo">
+      <img src="../assets/spinking2-logo.png" alt="SpinKing Group" onerror="this.style.display='none'">
+      <div class="loginMark"><i class="fa-solid fa-crown"></i></div>
+    </div>
+
+    <h1>Admin Management System</h1>
+    <p>Secure CMS login for SpinKing Group portal content.</p>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <div class="inputWrap">
+        <i class="fa-solid fa-envelope"></i>
+        <input id="email" type="email" placeholder="admin@email.com" autocomplete="email" required>
+      </div>
+
+      <label>Password</label>
+      <div class="inputWrap">
+        <i class="fa-solid fa-lock"></i>
+        <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+      </div>
+
+      <button class="primaryBtn" type="submit" id="loginBtn">
+        <span>Login to Admin</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <div id="loginMessage" class="messageBox"></div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth,
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence
+} from '../firebase/firebase-config.js';
+
+const form = document.getElementById('loginForm');
+const msg = document.getElementById('loginMessage');
+const btn = document.getElementById('loginBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  msg.textContent = '';
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Checking...';
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithEmailAndPassword(auth, email, password);
+    window.location.href = 'admin.html';
+  } catch (error) {
+    msg.textContent = cleanFirebaseError(error.message);
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Login to Admin';
+  }
+});
+
+function cleanFirebaseError(message){
+  if(message.includes('auth/invalid-credential')) return 'Invalid email or password.';
+  if(message.includes('auth/user-not-found')) return 'No admin user found with this email.';
+  if(message.includes('auth/wrong-password')) return 'Incorrect password.';
+  if(message.includes('auth/too-many-requests')) return 'Too many attempts. Try again later.';
+  return message;
+}
+</script>
+
+</body>
+</html>

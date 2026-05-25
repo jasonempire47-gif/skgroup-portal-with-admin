@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpinKing Group CMS Admin</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="authLoader" class="authLoader">
+  <div class="loaderRing"></div>
+  <p>Checking admin access...</p>
+</div>
+
+<div class="app adminApp" id="adminApp" style="display:none;">
+
+  <aside class="sidebar">
+    <div class="logoBox adminLogoBox">
+      <img src="../assets/spinking2-logo.png" alt="SpinKing Group" onerror="this.style.display='none'">
+      <div class="adminFallbackLogo"><i class="fa-solid fa-crown"></i><span>SPINKING</span></div>
+    </div>
+
+    <nav class="nav" id="sectionNav">
+      <a href="#" class="active" data-section="dashboard"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+      <a href="#" data-section="handbook"><i class="fa-solid fa-book"></i>Handbook</a>
+      <a href="#" data-section="hrcenter"><i class="fa-solid fa-users"></i>HR Center</a>
+      <a href="#" data-section="sopcenter"><i class="fa-solid fa-list-check"></i>SOP Center</a>
+      <a href="#" data-section="compliance"><i class="fa-solid fa-shield-halved"></i>Compliance</a>
+      <a href="#" data-section="policies"><i class="fa-solid fa-file-contract"></i>Policies</a>
+      <a href="#" data-section="formsandtemplates"><i class="fa-solid fa-folder-open"></i>Forms</a>
+      <a href="#" data-section="training"><i class="fa-solid fa-graduation-cap"></i>Training</a>
+      <a href="#" data-section="announcements"><i class="fa-solid fa-bullhorn"></i>Announcements</a>
+      <a href="#" data-section="support"><i class="fa-solid fa-headset"></i>Support</a>
+    </nav>
+
+    <div class="promise adminPromise">
+      <h3>CMS Control</h3>
+      <p>Add, edit, delete, upload and publish portal content in real time.</p>
+      <button id="logoutBtn" class="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar adminTopbar">
+      <div>
+        <h1 id="sectionTitle">Dashboard</h1>
+        <p id="sectionSubtitle">Manage dashboard public page content.</p>
+      </div>
+
+      <div class="topActions">
+        <div class="search adminSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Search title, category, description...">
+        </div>
+        <button id="addBtn" class="goldBtn"><i class="fa-solid fa-plus"></i> Add Content</button>
+      </div>
+    </header>
+
+    <section class="adminOverview">
+      <div class="statCard"><span id="totalCount">0</span><p>Total Items</p></div>
+      <div class="statCard"><span id="imageCount">0</span><p>With Images</p></div>
+      <div class="statCard"><span id="fileCount">0</span><p>With Files</p></div>
+      <div class="statCard"><span id="currentCollection">dashboard</span><p>Current Collection</p></div>
+    </section>
+
+    <section class="tablePanel">
+      <div class="panelHead">
+        <h2>Content Records</h2>
+        <small id="liveStatus"><i class="fa-solid fa-circle"></i> Realtime connected</small>
+      </div>
+
+      <div class="tableWrap">
+        <table class="cmsTable">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Links</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contentBody">
+            <tr><td colspan="7" class="emptyCell">Loading content...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="contentModal" aria-hidden="true">
+  <div class="modalCard">
+    <div class="modalHead">
+      <div>
+        <h2 id="modalTitle">Add Content</h2>
+        <p id="modalHint">Fill in the details below and save to Firestore.</p>
+      </div>
+      <button id="closeModalBtn" class="iconBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <form id="contentForm" class="contentForm">
+      <div class="formGrid">
+        <div class="formGroup full">
+          <label>Title *</label>
+          <input id="title" type="text" placeholder="Enter content title" required>
+        </div>
+
+        <div class="formGroup full">
+          <label>Description *</label>
+          <textarea id="description" rows="5" placeholder="Enter description" required></textarea>
+        </div>
+
+        <div class="formGroup">
+          <label>Category</label>
+          <input id="category" type="text" placeholder="HR / Policy / Training">
+        </div>
+
+        <div class="formGroup">
+          <label>Button Text</label>
+          <input id="buttonText" type="text" placeholder="View Details">
+        </div>
+
+        <div class="formGroup full">
+          <label>Button Link</label>
+          <input id="buttonLink" type="url" placeholder="https://example.com or leave blank">
+        </div>
+
+        <div class="formGroup">
+          <label>Upload Image</label>
+          <input id="imageFile" type="file" accept="image/*">
+          <small id="currentImageText"></small>
+        </div>
+
+        <div class="formGroup">
+          <label>Upload PDF / File</label>
+          <input id="fileUpload" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp">
+          <small id="currentFileText"></small>
+        </div>
+      </div>
+
+      <div class="modalActions">
+        <button type="button" id="cancelBtn" class="ghostBtn">Cancel</button>
+        <button type="submit" id="saveBtn" class="goldBtn"><i class="fa-solid fa-floppy-disk"></i> Save Content</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

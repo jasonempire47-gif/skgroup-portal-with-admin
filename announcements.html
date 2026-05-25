@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Announcements Center | SpinKing Group</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left,#2b2104,#050505 45%,#000);
+      color:#fff;
+      font-family:Arial,sans-serif;
+      padding:26px 22px;
+    }
+
+    .gold-box{
+      border:1px solid #9d7600;
+      border-radius:22px;
+      background:rgba(0,0,0,0.9);
+      padding:34px 43px;
+      margin-bottom:30px;
+      box-shadow:0 0 30px rgba(255,190,30,0.08);
+    }
+
+    .logo{
+      width:230px;
+      margin-bottom:32px;
+      filter:drop-shadow(0 0 10px rgba(255,215,90,0.4));
+    }
+
+    .eyebrow{
+      color:#ffcc25;
+      letter-spacing:4px;
+      font-weight:800;
+      text-transform:uppercase;
+      font-size:21px;
+      margin-bottom:35px;
+    }
+
+    .eyebrow span{
+      margin-right:10px;
+    }
+
+    h1{
+      font-family:Georgia,serif;
+      font-size:66px;
+      color:#ffd34d;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      text-shadow:0 0 20px rgba(255,204,55,0.65);
+      margin-bottom:25px;
+    }
+
+    .subtitle{
+      font-family:Georgia,serif;
+      font-size:31px;
+      font-weight:900;
+      letter-spacing:7px;
+      text-transform:uppercase;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .intro{
+      max-width:980px;
+      font-size:21px;
+      line-height:1.7;
+      margin-bottom:34px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      padding:20px 28px;
+      border-radius:8px;
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      transition:0.3s ease;
+    }
+
+    .btn-outline{
+      border:1px solid #b88a00;
+      color:#ffcc25;
+      background:#050505;
+    }
+
+    .btn-outline:hover{
+      background:#111;
+    }
+
+    .btn-gold{
+      background:linear-gradient(180deg,#ffe486,#b98212);
+      color:#000;
+      box-shadow:0 0 24px rgba(255,205,70,0.35);
+    }
+
+    .btn-gold:hover{
+      transform:translateY(-2px);
+    }
+
+    h2{
+      font-family:Georgia,serif;
+      font-size:34px;
+      color:#ffd34d;
+      letter-spacing:1.5px;
+      margin-bottom:18px;
+      border-bottom:1px solid rgba(255,204,37,0.45);
+      padding-bottom:18px;
+    }
+
+    h3{
+      color:#ffcc25;
+      font-size:23px;
+      margin-bottom:14px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    p,li{
+      font-size:19px;
+      line-height:1.8;
+      color:#f5f5f5;
+    }
+
+    ul{
+      padding-left:24px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:22px;
+      margin-top:22px;
+    }
+
+    .card{
+      border:1px solid rgba(255,204,37,0.35);
+      border-radius:16px;
+      padding:24px;
+      background:rgba(255,255,255,0.03);
+      transition:0.3s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(255,204,37,0.12);
+    }
+
+    .announce-card{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .announce-card::after{
+      content:"📢";
+      position:absolute;
+      top:18px;
+      right:18px;
+      font-size:32px;
+      opacity:0.25;
+    }
+
+    .date{
+      display:inline-block;
+      margin-bottom:15px;
+      background:rgba(255,204,37,0.15);
+      color:#ffd34d;
+      padding:8px 14px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .priority{
+      display:inline-block;
+      margin-top:18px;
+      padding:7px 14px;
+      border-radius:20px;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      background:#ffcc25;
+      color:#000;
+    }
+
+    .urgent{
+      border-color:#ff4f4f;
+      box-shadow:0 0 22px rgba(255,70,70,0.15);
+    }
+
+    .urgent .priority{
+      background:#ff4f4f;
+      color:#fff;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:22px;
+      overflow:hidden;
+      border-radius:14px;
+    }
+
+    th,td{
+      border:1px solid rgba(255,204,37,0.25);
+      padding:16px;
+      font-size:18px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:rgba(255,204,37,0.15);
+      color:#ffcc25;
+      text-transform:uppercase;
+    }
+
+    .notice{
+      background:rgba(255,204,37,0.05);
+      border-left:5px solid #ffcc25;
+      padding:24px;
+      border-radius:12px;
+      margin-top:22px;
+    }
+
+    .footer{
+      text-align:center;
+      color:#d8c37c;
+      font-size:15px;
+      padding:24px;
+    }
+
+    @media(max-width:768px){
+
+      body{
+        padding:14px;
+      }
+
+      .gold-box{
+        padding:26px 22px;
+      }
+
+      h1{
+        font-size:42px;
+      }
+
+      .subtitle{
+        font-size:21px;
+        letter-spacing:4px;
+      }
+
+      .intro,p,li{
+        font-size:17px;
+      }
+
+      .btn{
+        width:100%;
+        text-align:center;
+      }
+    }
+
+  
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="gold-box">
+
+    <img src="assets/spinking1-logo.png" alt="SpinKing Group Logo" class="logo">
+
+    <div class="eyebrow">
+      <span>📢</span> SPINKING GROUP OFFICIAL ANNOUNCEMENTS CENTER
+    </div>
+
+    <h1>Announcements</h1>
+
+    <div class="subtitle">
+      COMPANY • HR • OPERATIONS • COMPLIANCE • IMPORTANT NOTICES
+    </div>
+
+    <p class="intro">
+      The Announcements Center is the official internal communication hub for
+      SpinKing Group company-wide notices, HR reminders, operational updates,
+      training schedules, compliance advisories, workflow instructions,
+      performance announcements, and management directives.
+    </p>
+
+    <div class="buttons">
+      <a class='btn btn-outline' href='/'>🏠 Back To Dashboard</a>
+      <a class='btn btn-gold' href='/handbook'>📖 View Handbook</a>
+    </div>
+
+  </section>
+<div id="announcementsContainer" class="cms-live-grid"></div>
+  <!-- PURPOSE -->
+  <section class="gold-box">
+
+    <h2>Announcements Center Purpose</h2>
+
+    <p>
+      The purpose of the Announcements Center is to ensure all employees receive
+      consistent, organized, professional, and official communication regarding
+      company operations, staff expectations, compliance standards, HR updates,
+      and important internal reminders.
+    </p>
+
+  </section>
+
+  <!-- LATEST ANNOUNCEMENTS -->
+  <section class="gold-box">
+
+    <h2>Latest Announcements</h2>
+
+    <div class="grid">
+
+      <div class="card announce-card urgent">
+        <span class="date">MAY 2026</span>
+
+        <h3>Mandatory Compliance Reminder</h3>
+
+        <p>
+          All employees must strictly follow confidentiality policies,
+          account security procedures, customer privacy standards,
+          and internal reporting rules. Any suspicious activity or
+          policy violation must be reported immediately.
+        </p>
+
+        <span class="priority">Urgent</span>
+      </div>
+
+      <div class="card announce-card">
+        <span class="date">MAY 2026</span>
+
+        <h3>Training Schedule Update</h3>
+
+        <p>
+          New employee orientation, SOP refresher training,
+          customer handling sessions, and compliance awareness
+          programs will continue according to department schedules.
+        </p>
+
+        <span class="priority">Training</span>
+      </div>
+
+      <div class="card announce-card">
+        <span class="date">MAY 2026</span>
+
+        <h3>Performance Monitoring Notice</h3>
+
+        <p>
+          Supervisors will continue monitoring attendance,
+          productivity, task completion, communication quality,
+          escalation handling, and compliance with workflow standards.
+        </p>
+
+        <span class="priority">HR Notice</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COMPANY NOTICES -->
+  <section class="gold-box">
+
+    <h2>Company-Wide Notices</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Attendance & Punctuality</h3>
+
+        <ul>
+          <li>Employees must check in on time before shifts begin.</li>
+          <li>Late arrivals must be reported immediately.</li>
+          <li>Repeated lateness may affect evaluations.</li>
+          <li>Emergency leave must be escalated properly.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Communication Standards</h3>
+
+        <ul>
+          <li>Use professional language at all times.</li>
+          <li>Respond to supervisor instructions promptly.</li>
+          <li>Avoid arguments or unprofessional conduct.</li>
+          <li>Escalate issues through correct channels.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Confidentiality Reminder</h3>
+
+        <ul>
+          <li>Do not share company data externally.</li>
+          <li>Protect customer and employee records.</li>
+          <li>Do not screenshot internal systems.</li>
+          <li>Report suspicious access immediately.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Work Quality Reminder</h3>
+
+        <ul>
+          <li>Double-check tasks before submission.</li>
+          <li>Follow SOP procedures correctly.</li>
+          <li>Maintain accuracy and professionalism.</li>
+          <li>Ask supervisors when unsure.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ANNOUNCEMENT TABLE -->
+  <section class="gold-box">
+
+    <h2>Announcement Categories</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Purpose</th>
+          <th>Responsible Department</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>HR Announcement</td>
+          <td>Attendance, payroll, benefits, and employee conduct reminders.</td>
+          <td>Human Resources</td>
+          <td>Normal</td>
+        </tr>
+
+        <tr>
+          <td>Operations Alert</td>
+          <td>Workflow changes, system updates, and shift instructions.</td>
+          <td>Operations Team</td>
+          <td>High</td>
+        </tr>
+
+        <tr>
+          <td>Compliance Notice</td>
+          <td>Security reminders, anti-fraud updates, and policy advisories.</td>
+          <td>Compliance Team</td>
+          <td>Critical</td>
+        </tr>
+
+        <tr>
+          <td>Training Notice</td>
+          <td>Training schedules, onboarding sessions, and coaching updates.</td>
+          <td>Training Department</td>
+          <td>Required</td>
+        </tr>
+
+        <tr>
+          <td>Management Advisory</td>
+          <td>Leadership announcements and company-wide directives.</td>
+          <td>Management</td>
+          <td>Official</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+  <!-- ANNOUNCEMENT RULES -->
+  <section class="gold-box">
+
+    <h2>Announcement Rules</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Read Carefully</h3>
+
+        <p>
+          Employees are responsible for reading all posted announcements
+          and understanding how each notice applies to their role.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Follow Instructions</h3>
+
+        <p>
+          Official announcements may contain deadlines,
+          required actions, attendance requirements,
+          or updated procedures.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>No Unauthorized Posting</h3>
+
+        <p>
+          Only authorized HR, management, supervisors,
+          operations, and compliance representatives may
+          release official announcements.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Acknowledgment Required</h3>
+
+        <p>
+          Employees may be required to confirm,
+          acknowledge, or complete actions related
+          to official notices.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPORTANT REMINDER -->
+  <section class="gold-box">
+
+    <h2>Monthly Operations Reminder</h2>
+
+    <div class="notice">
+
+      <p>
+        Employees are reminded to maintain professionalism,
+        follow workflow procedures, protect confidential
+        information, communicate respectfully, complete tasks
+        accurately, and escalate operational concerns through
+        the correct reporting channels.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ACKNOWLEDGMENT -->
+  <section class="gold-box">
+
+    <h2>Employee Acknowledgment</h2>
+
+    <p>
+      By continuing to access the internal portal and company communication
+      systems, employees acknowledge their responsibility to review,
+      understand, and follow all official announcements released by
+      SpinKing Group management, HR, operations, compliance,
+      and training departments.
+    </p>
+
+  </section>
+
+  <section class="gold-box cms-live-section">
+    <h2>Admin Managed Announcements</h2>
+    <p>Live announcements, notices, and updates managed from the admin panel.</p>
+    <div id="announcementsContainer" class="cms-live-grid" data-cms-section="announcements">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+  <div class="footer">
+    © 2026 SpinKing Group · Announcements Center · Official Internal Communication Portal
+  </div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("announcements", "announcementsContainer");
+</script>
+</body>
+</html>

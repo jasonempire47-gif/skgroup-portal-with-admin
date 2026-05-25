@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpinKing Group HR Center</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#f5c542;
+  --gold2:#9b6b12;
+  --line:#8a620b;
+  --dark:#050607;
+  --panel:#0b0d10;
+  --text:#f5f5f5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(circle at top,#1a1305 0%,#050607 45%,#000 100%);
+  color:var(--text);
+  line-height:1.7;
+}
+
+.wrapper{
+  max-width:1250px;
+  margin:auto;
+  padding:30px 18px 70px;
+}
+
+.hero{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:45px 35px;
+  background:
+    linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.95)),
+    url("assets/spinking2-logo.png") right center/contain no-repeat;
+  box-shadow:0 0 35px rgba(245,197,66,.18);
+}
+
+.logo{
+  width:150px;
+  filter:drop-shadow(0 0 18px rgba(245,197,66,.6));
+  margin-bottom:15px;
+}
+
+.badge{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:50px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-shadow:0 0 18px rgba(245,197,66,.45);
+}
+
+.hero h2{
+  font-family:Georgia,serif;
+  letter-spacing:5px;
+  font-size:26px;
+}
+
+.hero p{
+  max-width:650px;
+  margin-top:18px;
+  color:#e8e8e8;
+}
+
+.actions{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn{
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.goldBtn{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#050505;
+  box-shadow:0 0 18px rgba(245,197,66,.35);
+}
+
+.darkBtn{
+  background:#080808;
+  color:var(--gold);
+  border:1px solid var(--line);
+}
+
+.section{
+  margin-top:24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(0,0,0,.58);
+  padding:28px;
+}
+
+.section h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(245,197,66,.35);
+}
+
+.section h3{
+  color:var(--gold);
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.section p{
+  color:#e5e5e5;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:22px;
+  background:linear-gradient(180deg,#111,#060606);
+  min-height:180px;
+}
+
+.card i{
+  font-size:34px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.card h3{
+  margin-top:0;
+}
+
+ul{
+  margin-left:22px;
+  margin-top:8px;
+}
+
+li{
+  margin-bottom:7px;
+  color:#e4e4e4;
+}
+
+.tableBox{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:760px;
+}
+
+th,td{
+  border:1px solid rgba(245,197,66,.25);
+  padding:14px;
+  text-align:left;
+  color:#e8e8e8;
+}
+
+th{
+  background:#151006;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+
+.status{
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.notice{
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin-top:15px;
+  background:rgba(245,197,66,.05);
+}
+
+.footer{
+  margin-top:35px;
+  text-align:center;
+  color:#aaa;
+}
+
+.footer strong{
+  color:var(--gold);
+}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:36px}
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:28px 20px;background-position:center;background-size:420px}
+  .hero h1{font-size:32px}
+  .hero h2{font-size:19px;letter-spacing:3px}
+}
+
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+/* ===== ADMIN POST DISPLAY DESIGN ===== */
+
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.45);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.88)),
+    radial-gradient(circle at top right,rgba(245,197,66,.16),transparent 35%);
+  box-shadow:
+    0 0 18px rgba(245,197,66,.12),
+    inset 0 0 18px rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:0;
+  transition:.3s;
+}
+
+.cms-live-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 26px rgba(245,197,66,.25);
+}
+
+.cms-live-image{
+  height:190px;
+  background:linear-gradient(135deg,#120d03,#000);
+  border-bottom:1px solid rgba(245,197,66,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cms-live-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cms-live-body{
+  padding:20px;
+}
+
+.cms-live-category{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.cms-live-card h3{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(245,197,66,.35);
+}
+
+.cms-live-card p{
+  color:#e7e7e7;
+  line-height:1.6;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.cms-live-actions a{
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.cms-live-actions a:first-child{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  box-shadow:0 0 15px rgba(245,197,66,.25);
+}
+
+.cms-live-actions a:last-child{
+  background:#050505;
+  color:var(--gold);
+  border:1px solid rgba(245,197,66,.45);
+}
+
+.cms-empty,
+.cms-loading,
+.cms-error{
+  border:1px dashed rgba(245,197,66,.45);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(0,0,0,.55);
+  color:var(--gold);
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <header class="hero">
+    <img class="logo" src="assets/spinking1-logo.png" alt="SpinKing Group Logo">
+
+    <div class="badge">
+      <i class="fa-solid fa-users"></i> SPINKING GROUP HUMAN RESOURCES CENTER
+    </div>
+
+    <h1>HR CENTER</h1>
+    <h2>EMPLOYEE SUPPORT • PAYROLL • ATTENDANCE • WORKFORCE MANAGEMENT</h2>
+
+    <p>
+      The SpinKing Group HR Center is the official employee support hub for HR policies,
+      attendance guidance, payroll support, leave requests, onboarding, staff documentation,
+      performance support, and workplace assistance.
+    </p>
+
+    <div class="actions">
+      <a class='btn darkBtn' href='/'><i class="fa-solid fa-house"></i> BACK TO DASHBOARD</a>
+      <a class='btn goldBtn' href='/handbook'><i class="fa-solid fa-book-open"></i> VIEW HANDBOOK</a>
+    </div>
+  </header>
+<div id="hrcenterContainer" class="cms-live-grid"></div>
+
+  <section class="section">
+    <h2>HR Center Purpose</h2>
+    <p>
+      The HR Center exists to support all SpinKing Group employees with employment-related
+      processes, workplace concerns, documentation, benefits, scheduling, payroll coordination,
+      training support, and performance development.
+    </p>
+    <p>
+      Employees are encouraged to use this center as their first reference point for HR-related
+      guidance before escalating matters to supervisors or management.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>HR Services</h2>
+
+    <div class="grid">
+      <div class="card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h3>Attendance Support</h3>
+        <p>Guidance for check-in, late reporting, absence notices, shift schedules, and attendance monitoring.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-file-signature"></i>
+        <h3>Leave Requests</h3>
+        <p>Support for sick leave, vacation leave, emergency leave, unpaid leave, and approval procedures.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-wallet"></i>
+        <h3>Payroll Assistance</h3>
+        <p>Payroll schedule, payment information updates, incentives, bonuses, and payroll concern handling.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-user-plus"></i>
+        <h3>Employee Onboarding</h3>
+        <p>New hire orientation, policy briefing, company culture introduction, and account setup guidance.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Performance Support</h3>
+        <p>KPI monitoring, attendance reviews, productivity support, supervisor feedback, and improvement plans.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-headset"></i>
+        <h3>Employee Assistance</h3>
+        <p>Support for workplace concerns, HR questions, documentation requests, and internal communication.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Attendance & Shift Management</h2>
+
+    <h3>Attendance Expectations</h3>
+    <ul>
+      <li>Employees must report to work on time according to their assigned schedule.</li>
+      <li>Employees must notify their supervisor immediately for emergencies or delays.</li>
+      <li>Repeated tardiness may result in HR review and disciplinary action.</li>
+      <li>Unauthorized absence may result in warnings, suspension, or termination depending on severity.</li>
+    </ul>
+
+    <h3>Shift Types</h3>
+    <ul>
+      <li>Morning Shift</li>
+      <li>Afternoon Shift</li>
+      <li>Night Shift</li>
+      <li>Rotating Shift</li>
+      <li>Remote/WFH Shift</li>
+      <li>Hybrid Operations Shift</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Leave Request Guidelines</h2>
+
+    <p>
+      Employees may request leave subject to approval by management and HR.
+      All leave requests must be submitted according to company procedure.
+    </p>
+
+    <div class="tableBox">
+      <table>
+        <thead>
+          <tr>
+            <th>Leave Type</th>
+            <th>Purpose</th>
+            <th>Approval Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sick Leave</td>
+            <td>For illness or health-related absence.</td>
+            <td class="status">Supervisor / HR Approval</td>
+          </tr>
+          <tr>
+            <td>Vacation Leave</td>
+            <td>Planned personal leave or rest period.</td>
+            <td class="status">Advance Approval Required</td>
+          </tr>
+          <tr>
+            <td>Emergency Leave</td>
+            <td>Urgent family or personal emergencies.</td>
+            <td class="status">Immediate Notification Required</td>
+          </tr>
+          <tr>
+            <td>Unpaid Leave</td>
+            <td>Approved leave without salary compensation.</td>
+            <td class="status">Management Approval</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Payroll & Compensation Support</h2>
+
+    <h3>Payroll Guidelines</h3>
+    <ul>
+      <li>Salaries are processed according to the approved company payroll schedule.</li>
+      <li>Employees are responsible for submitting accurate payment and banking information.</li>
+      <li>Payroll concerns must be reported to HR as soon as possible.</li>
+      <li>Unauthorized payroll manipulation is strictly prohibited.</li>
+    </ul>
+
+    <h3>Incentives & Bonuses</h3>
+    <ul>
+      <li>Performance Bonuses</li>
+      <li>Attendance Incentives</li>
+      <li>KPI Incentives</li>
+      <li>Night Differential Incentives</li>
+      <li>Operational Achievement Bonuses</li>
+    </ul>
+
+    <div class="notice">
+      All bonuses and incentives remain subject to management approval, attendance compliance,
+      KPI performance, company rules, and operational results.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Remote Work / WFH HR Rules</h2>
+
+    <h3>Remote Work Requirements</h3>
+    <ul>
+      <li>Stable internet connection</li>
+      <li>Approved device and software setup</li>
+      <li>Quiet and professional workspace</li>
+      <li>Visible and reachable during working hours</li>
+      <li>Compliance with security and confidentiality policies</li>
+    </ul>
+
+    <h3>Camera & Monitoring Requirements</h3>
+    <ul>
+      <li>Employees may be required to attend video meetings.</li>
+      <li>Employees may be required to remain visible during monitoring sessions.</li>
+      <li>Productivity tracking systems may be used for operational monitoring.</li>
+      <li>Employees must maintain proper lighting and professional workspace setup.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Employee Onboarding Process</h2>
+
+    <div class="tableBox">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Process</th>
+            <th>Responsible Department</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Step 1</td>
+            <td>Employee information collection and document verification.</td>
+            <td>HR Department</td>
+          </tr>
+          <tr>
+            <td>Step 2</td>
+            <td>Company handbook briefing and policy acknowledgement.</td>
+            <td>HR / Supervisor</td>
+          </tr>
+          <tr>
+            <td>Step 3</td>
+            <td>Account access, software tools, and communication channels setup.</td>
+            <td>IT / Operations</td>
+          </tr>
+          <tr>
+            <td>Step 4</td>
+            <td>Training schedule, role orientation, and KPI briefing.</td>
+            <td>Training / Supervisor</td>
+          </tr>
+          <tr>
+            <td>Step 5</td>
+            <td>Probationary performance monitoring and regular feedback.</td>
+            <td>Management / HR</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Performance & KPI Support</h2>
+
+    <p>
+      SpinKing Group maintains high operational standards. Employees are expected to meet
+      assigned KPIs, maintain productivity, follow company procedures, and support team objectives.
+    </p>
+
+    <h3>Performance Review Areas</h3>
+    <ul>
+      <li>Attendance and punctuality</li>
+      <li>Productivity and task completion</li>
+      <li>Quality assurance scoring</li>
+      <li>Communication and teamwork</li>
+      <li>Compliance with company policies</li>
+      <li>Customer interaction standards</li>
+      <li>Supervisor feedback and improvement progress</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Workplace Concerns & HR Escalation</h2>
+
+    <p>
+      Employees should raise HR concerns professionally and through the correct chain of command.
+      Workplace concerns may include attendance issues, payroll questions, performance disputes,
+      harassment concerns, policy clarification, or employment documentation requests.
+    </p>
+
+    <h3>Escalation Flow</h3>
+    <ul>
+      <li>Step 1: Report concern to immediate supervisor.</li>
+      <li>Step 2: If unresolved, submit concern to HR.</li>
+      <li>Step 3: HR reviews the concern and gathers required information.</li>
+      <li>Step 4: Management may be involved for serious matters.</li>
+      <li>Step 5: Final decision or corrective action is documented.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Employee Documentation Requests</h2>
+
+    <p>Employees may request HR documents subject to verification and approval.</p>
+
+    <ul>
+      <li>Certificate of Employment</li>
+      <li>Employment Verification Letter</li>
+      <li>Payroll Confirmation</li>
+      <li>Work Schedule Confirmation</li>
+      <li>Warning / Disciplinary Documentation</li>
+      <li>Performance Review Records</li>
+      <li>Policy Acknowledgement Forms</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>HR Confidentiality Notice</h2>
+
+    <p>
+      HR records, payroll information, employee documents, disciplinary records, performance reviews,
+      and personal employee information are strictly confidential.
+    </p>
+
+    <div class="notice">
+      Unauthorized access, sharing, copying, or disclosure of HR records may result in disciplinary action,
+      termination, or legal consequences.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Quick HR Reference</h2>
+
+    <div class="grid">
+      <div class="card">
+        <i class="fa-solid fa-clock"></i>
+        <h3>Late or Absent?</h3>
+        <p>Notify your supervisor immediately and follow attendance reporting procedures.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <h3>Need Leave?</h3>
+        <p>Submit a leave request and wait for approval before taking scheduled leave.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-money-check-dollar"></i>
+        <h3>Payroll Issue?</h3>
+        <p>Prepare your concern, payment details, and submit it to HR for review.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Policy Concern?</h3>
+        <p>Review the handbook first, then escalate unclear matters to HR or management.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-laptop-house"></i>
+        <h3>WFH Issue?</h3>
+        <p>Report internet, device, workspace, or monitoring concerns to your supervisor.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h3>Serious Matter?</h3>
+        <p>Report fraud, harassment, security concerns, or misconduct immediately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cms-live-section">
+    <h2>Admin Managed HR Updates</h2>
+    <p>HR cards, documents, images, and resources managed from the admin panel.</p>
+    <div id="hrcenterContainer" class="cms-live-grid" data-cms-section="hrcenter">
+      <div class="cms-loading">Loading admin content...</div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <p><strong>SpinKing Group HR Center</strong></p>
+    <p>Employee Support • Attendance • Payroll • Leave • Performance • Workplace Assistance</p>
+    <p>© 2026 SpinKing Group. All Rights Reserved.</p>
+  </footer>
+
+</div>
+
+<script type="module" src="./js/public-render.js"></script>
+<script type="module">
+  import { renderSection } from "./js/public-render.js";
+  renderSection("hrcenter", "hrcenterContainer");
+</script>
+</body>
+</html>

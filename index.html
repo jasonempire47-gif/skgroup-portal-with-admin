@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>SpinKing Group Portal</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#f5c542;
+  --goldDark:#9b6b12;
+  --bg:#040404;
+  --panel:#0b0b0b;
+  --line:#6f4f09;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:radial-gradient(circle at top,#1b1406 0%,#050505 40%,#000 100%);
+  color:white;
+  overflow-x:hidden;
+}
+
+.app{
+  display:grid;
+  grid-template-columns:270px 1fr;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:linear-gradient(180deg,#050505,#0e0a03);
+  border-right:1px solid var(--line);
+  position:relative;
+}
+
+.logoBox{
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+}
+
+.logoBox img{
+  width:220px;
+  filter:drop-shadow(0 0 18px rgba(245,197,66,.6));
+}
+
+.nav a{
+  height:56px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:0 28px;
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+  font-size:15px;
+}
+
+.nav a i{
+  width:25px;
+  color:var(--gold);
+  font-size:20px;
+}
+
+.nav a:hover,
+.nav a.active{
+  background:linear-gradient(90deg,#8d681c,#191207);
+  border:1px solid var(--gold);
+}
+
+.promise{
+  position:absolute;
+  left:18px;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:22px;
+  background:rgba(255,255,255,.03);
+  text-align:center;
+}
+
+.promise h3{
+  color:var(--gold);
+  margin-bottom:14px;
+}
+
+.promise p{
+  line-height:1.6;
+  color:#ddd;
+  font-size:14px;
+}
+
+/* MAIN */
+.main{
+  display:flex;
+  flex-direction:column;
+}
+
+/* TOPBAR */
+.topbar{
+  height:75px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  position:relative;
+}
+
+.search{
+  width:480px;
+  height:44px;
+  border:1px solid #3f3216;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  background:#060606;
+  position:relative;
+}
+
+.search input{
+  flex:1;
+  background:none;
+  border:none;
+  outline:none;
+  color:white;
+  font-size:15px;
+}
+
+.search i{
+  color:var(--gold);
+}
+
+.searchResults{
+  position:absolute;
+  top:62px;
+  left:28px;
+  width:480px;
+  background:#050505;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  display:none;
+  z-index:9999;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(245,197,66,.25);
+}
+
+.searchResults a{
+  display:block;
+  padding:14px 18px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid rgba(245,197,66,.2);
+  font-size:14px;
+}
+
+.searchResults a:hover{
+  background:linear-gradient(90deg,#8d681c,#191207);
+  color:var(--gold);
+}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.user i{
+  color:var(--gold);
+  font-size:20px;
+}
+
+.userLogo{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  object-fit:cover;
+}
+
+/* CONTENT */
+.content{
+  padding:22px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:18px;
+}
+
+/* HERO */
+.hero{
+  min-height:460px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:45px 40px;
+  background:
+    linear-gradient(115deg,rgba(0,0,0,.96),rgba(0,0,0,.88),rgba(10,8,3,.75)),
+    url("assets/spinking2-logo.png");
+  background-position:right center;
+  background-size:700px;
+  background-repeat:no-repeat;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at right,rgba(245,197,66,.18),transparent 45%);
+  pointer-events:none;
+}
+
+.badge{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:14px;
+  margin-bottom:28px;
+  position:relative;
+  z-index:2;
+}
+
+.hero h4{
+  font-family:Georgia, serif;
+  letter-spacing:5px;
+  font-size:30px;
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-family:Georgia, serif;
+  font-size:70px;
+  line-height:1;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(245,197,66,.6),0 0 40px rgba(245,197,66,.2);
+  margin:10px 0;
+  position:relative;
+  z-index:2;
+}
+
+.hero h2{
+  font-family:Georgia, serif;
+  letter-spacing:8px;
+  font-size:36px;
+  position:relative;
+  z-index:2;
+}
+
+.divider{
+  width:320px;
+  height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  margin:28px 0 20px;
+  position:relative;
+  z-index:2;
+}
+
+.hero p{
+  max-width:520px;
+  line-height:1.6;
+  color:#e8e8e8;
+  position:relative;
+  z-index:2;
+}
+
+.tagline{
+  color:var(--gold)!important;
+  margin-top:24px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.btns{
+  display:flex;
+  gap:14px;
+  margin-top:32px;
+  position:relative;
+  z-index:2;
+}
+
+button{
+  cursor:pointer;
+  border:none;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.goldBtn{
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#050505;
+  padding:16px 28px;
+  border-radius:7px;
+  box-shadow:0 0 18px rgba(245,197,66,.4);
+}
+
+.goldBtn:hover{
+  transform:translateY(-2px);
+}
+
+.darkBtn{
+  background:#080808;
+  color:var(--gold);
+  border:1px solid var(--line);
+  padding:15px 26px;
+  border-radius:7px;
+}
+
+.darkBtn:hover{
+  background:#111;
+}
+
+/* SECTION */
+.section{
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(0,0,0,.45);
+  padding:18px;
+}
+
+.sectionTitle{
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+.modules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.card{
+  border:1px solid #49350d;
+  border-radius:8px;
+  background:linear-gradient(180deg,#111,#050505);
+  padding:24px 16px;
+  text-align:center;
+  transition:.3s;
+  text-decoration:none;
+  color:white;
+  display:block;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 18px rgba(245,197,66,.2);
+}
+
+.card i{
+  font-size:40px;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+
+.card h3{
+  color:var(--gold);
+  margin-bottom:10px;
+  font-size:15px;
+}
+
+.card p{
+  font-size:13px;
+  line-height:1.6;
+  color:#ddd;
+}
+
+.card span{
+  display:block;
+  margin-top:12px;
+  color:var(--gold);
+  font-size:22px;
+}
+
+/* QUICK ACCESS */
+.quick{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.quickBtn{
+  border:1px solid #46330b;
+  border-radius:8px;
+  background:#090909;
+  padding:18px;
+  text-align:center;
+  color:white;
+  font-size:13px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.quickBtn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 16px rgba(245,197,66,.18);
+}
+
+.quickBtn i{
+  display:block;
+  color:var(--gold);
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+/* RIGHT PANEL */
+.sidePanel{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  background:rgba(0,0,0,.55);
+  margin-bottom:18px;
+}
+
+.sideTitle{
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat{
+  background:#090909;
+  border:1px solid #47340c;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.stat i{
+  color:var(--gold);
+  font-size:34px;
+}
+
+.stat b{
+  color:var(--gold);
+  font-size:22px;
+}
+
+.banner{
+  margin-top:16px;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+  background:linear-gradient(#ffe08a,#9b6b12);
+  color:#000;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+/* FOOTER */
+.footer{
+  border-top:1px solid var(--line);
+  padding:18px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#bbb;
+  font-size:13px;
+}
+
+.footer img{
+  width:90px;
+}
+
+.links{
+  display:flex;
+  gap:28px;
+}
+
+.links a{
+  color:white;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    display:none;
+  }
+
+  .content{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:768px){
+  .topbar{
+    flex-direction:column;
+    gap:14px;
+    height:auto;
+    padding:16px;
+  }
+
+  .search{
+    width:100%;
+  }
+
+  .searchResults{
+    width:calc(100% - 32px);
+    left:16px;
+    top:72px;
+  }
+
+  .content{
+    padding:12px;
+  }
+
+  .hero{
+    background-position:center;
+    background-size:420px;
+    padding:28px 22px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero h2{
+    font-size:24px;
+    letter-spacing:4px;
+  }
+
+  .btns{
+    flex-direction:column;
+  }
+
+  .modules{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .quick{
+    grid-template-columns:1fr;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .footer{
+    flex-direction:column;
+    gap:16px;
+    text-align:center;
+  }
+}
+
+
+/* ===== FIREBASE ADMIN CMS DYNAMIC CONTENT ===== */
+.cms-live-section{
+  margin-top:24px;
+}
+.cms-live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.cms-live-card{
+  border:1px solid rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.72));
+  box-shadow:0 0 18px rgba(245,197,66,.08);
+  overflow:hidden;
+}
+.cms-live-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid rgba(245,197,66,.2);
+}
+.cms-live-card h3{
+  color:var(--gold,#f5c542);
+  margin-bottom:8px;
+  font-family:Georgia,serif;
+}
+.cms-live-card p{
+  color:#e7e7e7;
+  margin-bottom:12px;
+}
+.cms-live-category{
+  display:inline-block;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.cms-live-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.cms-live-actions a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#000;
+  background:linear-gradient(180deg,#ffe08a,#9b6b12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  box-shadow:0 0 14px rgba(245,197,66,.18);
+}
+.cms-empty,.cms-loading,.cms-error{
+  border:1px dashed rgba(245,197,66,.35);
+  border-radius:12px;
+  padding:18px;
+  color:#ddd;
+  background:rgba(0,0,0,.35);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logoBox">
+      <img src="assets/spinking1-logo.png" alt="SpinKing Group Logo">
+    </div>
+
+    <nav class="nav">
+  <a href="index.html">DASHBOARD</a>
+  <a href="handbook.html">HANDBOOK</a>
+  <a href="hrcenter.html">HR CENTER</a>
+  <a href="sopcenter.html">SOP CENTER</a>
+  <a href="compliance.html">COMPLIANCE</a>
+  <a href="policies.html">POLICIES</a>
+  <a href="formsandtemplates.html">FORMS & TEMPLATES</a>
+  <a href="training.html">TRAINING</a>
+  <a href="announcements.html">ANNOUNCEMENTS</a>
+  <a href="support.html">SUPPORT</a>
+</nav>
+
+    <div class="promise">
+      <h3><i class="fa-solid fa-crown"></i> OUR PROMISE</h3>
+      <p>Integrity • Excellence<br>Responsibility • Teamwork</p>
+      <p style="margin-top:10px;color:var(--gold)">Together We Win</p>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="search">
+        <input id="portalSearch" placeholder="Search policies, SOPs, documents...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div id="searchResults" class="searchResults"></div>
+
+      <div class="user">
+        <i class="fa-regular fa-bell"></i>
+        <img class="userLogo" src="assets/spinking2-logo.png" alt="User Logo">
+        <div>
+          <small>Welcome,</small><br>
+          <b style="color:var(--gold)">Team SpinKing</b>
+        </div>
+      </div>
+
+    </header>
+
+    <section class="content">
+
+      <div>
+
+        <div class="hero">
+
+          <div class="badge">
+            <i class="fa-solid fa-star"></i>
+            VIP GAMING INDUSTRY EDITION
+          </div>
+
+          <h4>WELCOME TO</h4>
+          <h1>SPINKING GROUP</h1>
+          <h2>COMPANY PORTAL</h2>
+
+          <div class="divider"></div>
+
+          <p>
+            Your central hub for company policies, HR resources,
+            SOPs, compliance, training, announcements, support,
+            and everything you need to succeed.
+          </p>
+
+          <p class="tagline">
+            ONE TEAM. ONE VISION. ENDLESS POSSIBILITIES.
+          </p>
+
+          <div class="btns">
+            <button class="goldBtn" onclick="window.location.href='handbook.html'">
+              EXPLORE PORTAL <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="darkBtn" onclick="window.location.href='handbook.html'">
+              <i class="fa-solid fa-book-open"></i> VIEW HANDBOOK
+            </button>
+          </div>
+
+        </div>
+
+        <div class="section">
+
+          <div class="sectionTitle">PORTAL MODULES</div>
+
+          <div class="modules">
+
+            <a class='card' href='/handbook'>
+              <i class="fa-solid fa-book-open"></i>
+              <h3>HANDBOOK</h3>
+              <p>Company policies and employee resources.</p>
+              <span>→</span>
+            </a>
+
+            <a class='card' href='/hrcenter'>
+              <i class="fa-solid fa-users"></i>
+              <h3>HR CENTER</h3>
+              <p>Human resources and employee support.</p>
+              <span>→</span>
+            </a>
+
+            <a class='card' href='/sopcenter'>
+              <i class="fa-solid fa-sitemap"></i>
+              <h3>SOP CENTER</h3>
+              <p>Standard operating procedures and workflows.</p>
+              <span>→</span>
+            </a>
+
+            <a class='card' href='/compliance'>
+              <i class="fa-solid fa-shield-halved"></i>
+              <h3>COMPLIANCE</h3>
+              <p>Security and gaming compliance standards.</p>
+              <span>→</span>
+            </a>
+
+            <a class='card' href='/training'>
+              <i class="fa-solid fa-graduation-cap"></i>
+              <h3>TRAINING</h3>
+              <p>Onboarding, skills, and performance development.</p>
+              <span>→</span>
+            </a>
+
+            <a class='card' href='/support'>
+              <i class="fa-solid fa-headset"></i>
+              <h3>SUPPORT</h3>
+              <p>HR, IT, operations, and employee assistance.</p>
+              <span>→</span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="section">
+
+          <div class="sectionTitle">QUICK ACCESS</div>
+
+          <div class="quick">
+
+            <a class='quickBtn' href='/policies'>
+              <i class="fa-regular fa-file-lines"></i>
+              Policies
+            </a>
+
+            <a class='quickBtn' href='/formsandtemplates'>
+              <i class="fa-solid fa-file-signature"></i>
+              Forms
+            </a>
+
+            <a class='quickBtn' href='/announcements'>
+              <i class="fa-solid fa-bullhorn"></i>
+              Announcements
+            </a>
+
+            <a class='quickBtn' href='/training'>
+              <i class="fa-solid fa-graduation-cap"></i>
+              Training
+            </a>
+
+            <a class='quickBtn' href='/support'>
+              <i class="fa-solid fa-headset"></i>
+              Support
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <aside>
+
+        <div class="sidePanel">
+
+          <div class="sideTitle">AT A GLANCE</div>
+
+          <div class="stats">
+
+            <div class="stat">
+              <i class="fa-solid fa-users"></i>
+              <div>
+                <b>500+</b><br>
+                <small>Employees</small>
+              </div>
+            </div>
+
+            <div class="stat">
+              <i class="fa-solid fa-crown"></i>
+              <div>
+                <b>VIP</b><br>
+                <small>Gaming Standard</small>
+              </div>
+            </div>
+
+            <div class="stat">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <b>100%</b><br>
+                <small>Compliance</small>
+              </div>
+            </div>
+
+            <div class="stat">
+              <i class="fa-solid fa-globe"></i>
+              <div>
+                <b>GLOBAL</b><br>
+                <small>Vision</small>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="banner">
+            EXCELLENCE IN EVERY SPIN
+          </div>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+
+
+        <div class="section">
+
+  <div class="sectionTitle">PORTAL MODULES</div>
+
+  <div class="modules">
+
+    <a class="card" href="handbook.html">
+      <i class="fa-solid fa-book-open"></i>
+      <h3>HANDBOOK</h3>
+      <p>Company policies and employee resources.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="hrcenter.html">
+      <i class="fa-solid fa-users"></i>
+      <h3>HR CENTER</h3>
+      <p>Human resources and employee support.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="sopcenter.html">
+      <i class="fa-solid fa-sitemap"></i>
+      <h3>SOP CENTER</h3>
+      <p>Standard operating procedures and workflows.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="compliance.html">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>COMPLIANCE</h3>
+      <p>Security and gaming compliance standards.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="policies.html">
+      <i class="fa-regular fa-file-lines"></i>
+      <h3>POLICIES</h3>
+      <p>Company rules and workplace policies.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="formsandtemplates.html">
+      <i class="fa-solid fa-file-signature"></i>
+      <h3>FORMS & TEMPLATES</h3>
+      <p>Download company forms and templates.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="training.html">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <h3>TRAINING</h3>
+      <p>Training materials and onboarding resources.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="announcements.html">
+      <i class="fa-solid fa-bullhorn"></i>
+      <h3>ANNOUNCEMENTS</h3>
+      <p>Latest company updates and announcements.</p>
+      <span>→</span>
+    </a>
+
+    <a class="card" href="support.html">
+      <i class="fa-solid fa-headset"></i>
+      <h3>SUPPORT</h3>
+      <p>Technical support and employee assistance.</p>
+      <span>→</span>
+    </a>
+
+  </div>
+
+</div>
+
+    <footer class="footer">
+
+      <div style="display:flex;align-items:center;gap:16px;">
+        <img src="assets/spinking1-logo.png" alt="SpinKing Logo">
+        <span>
+          © 2026 SpinKing Group.<br>
+          All Rights Reserved.
+        </span>
+      </div>
+
+      <div class="links">
+        <a href='/policies'>Privacy Policy</a>
+        <a href='/policies'>Terms of Use</a>
+        <a href='/handbook'>Code of Conduct</a>
+      </div>
+
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+const pages = [
+  {
+    title:"Dashboard",
+    url:"index.html",
+    keywords:"dashboard home portal spinking group main page company portal"
+  },
+  {
+    title:"Handbook",
+    url:"handbook.html",
+    keywords:"handbook employee guide company rules code conduct workplace expectations"
+  },
+  {
+    title:"HR Center",
+    url:"hrcenter.html",
+    keywords:"hr human resources attendance payroll leave employee support recruitment onboarding"
+  },
+  {
+    title:"SOP Center",
+    url:"sopcenter.html",
+    keywords:"sop standard operating procedures workflow reporting escalation operations procedures"
+  },
+  {
+    title:"Compliance",
+    url:"compliance.html",
+    keywords:"compliance security privacy responsible gaming fraud prevention policy violation"
+  },
+  {
+    title:"Policies",
+    url:"policies.html",
+    keywords:"policies rules company policy attendance confidentiality payroll security"
+  },
+  {
+    title:"Forms & Templates",
+    url:"formsandtemplates.html",
+    keywords:"forms templates document request leave request incident report employee forms"
+  },
+  {
+    title:"Training",
+    url:"training.html",
+    keywords:"training onboarding skills development coaching performance learning"
+  },
+  {
+    title:"Announcements",
+    url:"announcements.html",
+    keywords:"announcements notices updates news company memo reminders"
+  },
+  {
+    title:"Support",
+    url:"support.html",
+    keywords:"support help desk it support hr assistance payroll problem issue report"
+  }
+];
+
+const searchInput = document.getElementById("portalSearch");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("input", function(){
+  const query = this.value.toLowerCase().trim();
+  searchResults.innerHTML = "";
+
+  if(query === ""){
+    searchResults.style.display = "none";
+    return;
+  }
+
+  const results = pages.filter(page =>
+    page.title.toLowerCase().includes(query) ||
+    page.keywords.toLowerCase().includes(query)
+  );
+
+  if(results.length === 0){
+    searchResults.innerHTML = `<a href="javascript:void(0)">No result found</a>`;
+    searchResults.style.display = "block";
+    return;
+  }
+
+  results.forEach(page => {
+    const link = document.createElement("a");
+    link.href = page.url;
+    link.innerHTML = `<strong>${page.title}</strong><br><small>${page.keywords}</small>`;
+    searchResults.appendChild(link);
+  });
+
+  searchResults.style.display = "block";
+});
+
+searchInput.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){
+    const query = this.value.toLowerCase().trim();
+
+    const firstResult = pages.find(page =>
+      page.title.toLowerCase().includes(query) ||
+      page.keywords.toLowerCase().includes(query)
+    );
+
+    if(firstResult){
+      window.location.href = firstResult.url;
+    }
+  }
+});
+
+document.addEventListener("click", function(e){
+  if(!e.target.closest(".search") && !e.target.closest("#searchResults")){
+    searchResults.style.display = "none";
+  }
+});
+</script>
+
+
+
+</body>
+</html>
